@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15">
+  <rect width="860" height="430" rx="14" fill="#0d1117"/>
+  <rect width="860" height="38" rx="14" fill="#161b22"/>
+  <circle cx="24" cy="19" r="6" fill="#f85149"/><circle cx="46" cy="19" r="6" fill="#d29922"/><circle cx="68" cy="19" r="6" fill="#3fb950"/>
+  <text x="92" y="24" fill="#8b949e">authz-matrix — pentest autorizado com IA embutida</text>
+  <style>
+    .l{opacity:0;animation:show .4s forwards}
+    @keyframes show{to{opacity:1}}
+    .d1{animation-delay:.3s}.d2{animation-delay:1.1s}.d3{animation-delay:1.9s}
+    .d4{animation-delay:2.7s}.d5{animation-delay:3.5s}.d6{animation-delay:4.3s}
+    .d7{animation-delay:5.1s}.d8{animation-delay:5.9s}
+  </style>
+  <g fill="#e6edf3">
+    <text class="l d1" x="28" y="78"><tspan fill="#3fb950">$</tspan> authz-matrix scan https://api.exemplo.com --authorized --scope escopo.json</text>
+    <text class="l d2" x="28" y="116" fill="#58a6ff">  [████████████████████████████] 7/7 (100%)  concluído</text>
+    <text class="l d3" x="28" y="154">  Alvo: https://api.exemplo.com        NOTA: <tspan fill="#f85149" font-weight="bold">F</tspan></text>
+    <text class="l d4" x="28" y="192">  <tspan fill="#bc8cff">CRÍTICA</tspan>   4  █████        <tspan fill="#f85149">ALTA</tspan>  5  ███████</text>
+    <text class="l d5" x="28" y="230" font-weight="bold">  Corrija primeiro (IA embutida, ordem por impacto)</text>
+    <text class="l d6" x="28" y="262">   1. <tspan fill="#bc8cff">CRÍTICA</tspan> Conteúdo descoberto: /.env</text>
+    <text class="l d7" x="28" y="292">   2. <tspan fill="#bc8cff">CRÍTICA</tspan> CVE-2021-41773 — Apache 2.4.49 (RCE)</text>
+    <text class="l d8" x="28" y="322">   3. <tspan fill="#f85149">ALTA</tspan>    Valor negativo aceito (caçador de falhas novas)</text>
+    <text class="l d8" x="28" y="366" fill="#8b949e">  relatório salvo em relatorio.md · relatorio.html (dashboard)</text>
+    <text class="l d8" x="28" y="396" fill="#8b949e">  auditoria registrada · escopo respeitado · evidência redigida</text>
+  </g>
+</svg>

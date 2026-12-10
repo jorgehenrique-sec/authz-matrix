@@ -1,0 +1,2046 @@
+{
+ "entries": [
+  {
+   "affected": "==2.4.49",
+   "check": "versao",
+   "cve": "CVE-2021-41773",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.51+ (2.4.50 também é vulnerável à variante CVE-2021-42013).",
+   "severity": "critica",
+   "title": "Apache httpd 2.4.49 — path traversal e RCE"
+  },
+  {
+   "affected": ">=2.4.49,<=2.4.50",
+   "check": "versao",
+   "cve": "CVE-2021-42013",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.51 ou superior.",
+   "severity": "critica",
+   "title": "Apache httpd 2.4.49/2.4.50 — path traversal e RCE"
+  },
+  {
+   "affected": "<2.4.60",
+   "check": "versao",
+   "cve": "CVE-2024-38476",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.60 ou superior.",
+   "severity": "alta",
+   "title": "Apache httpd < 2.4.60 — SSRF/XXE e vazamento via backend"
+  },
+  {
+   "affected": ">=0.6.18,<1.20.1",
+   "check": "versao",
+   "cve": "CVE-2021-23017",
+   "product": "nginx",
+   "remediation": "Atualize para 1.20.1/1.21.0 ou superior.",
+   "severity": "alta",
+   "title": "nginx < 1.20.1 — off-by-one no resolver DNS"
+  },
+  {
+   "affected": ">=8.5,<9.8",
+   "check": "versao",
+   "cve": "CVE-2024-6387",
+   "product": "openssh",
+   "remediation": "Atualize para 9.8p1+ ou defina LoginGraceTime 0 como mitigação temporária.",
+   "severity": "critica",
+   "title": "OpenSSH 8.5p1–9.7p1 — regreSSHion (RCE pré-auth, glibc)"
+  },
+  {
+   "affected": "==2.3.4",
+   "check": "versao",
+   "cve": "CVE-2011-2523",
+   "product": "vsftpd",
+   "remediation": "Substitua imediatamente; esta versão contém backdoor. Não testamos o gatilho.",
+   "severity": "critica",
+   "title": "vsftpd 2.3.4 — backdoor conhecido nesta versão"
+  },
+  {
+   "affected": "<1.3.6c",
+   "check": "versao",
+   "cve": "CVE-2020-9273",
+   "product": "proftpd",
+   "remediation": "Atualize para 1.3.6c ou superior.",
+   "severity": "alta",
+   "title": "ProFTPD < 1.3.6c — use-after-free no mod_copy"
+  },
+  {
+   "affected": ">=6.0.0,<9.0.31",
+   "check": "versao",
+   "cve": "CVE-2020-1938",
+   "product": "tomcat",
+   "remediation": "Atualize e desabilite/proteja o conector AJP (8009) se não for usado.",
+   "severity": "critica",
+   "title": "Apache Tomcat — Ghostcat (leitura de arquivos via AJP)"
+  },
+  {
+   "affected": ">=9.0.0,<9.0.99",
+   "check": "versao",
+   "cve": "CVE-2025-24813",
+   "product": "tomcat",
+   "remediation": "Atualize para 9.0.99+ (ou equivalente na sua linha).",
+   "severity": "critica",
+   "title": "Apache Tomcat 9 — RCE via sessão parcial (write habilitado)"
+  },
+  {
+   "affected": ">=2.3.5,<2.3.32",
+   "check": "versao",
+   "cve": "CVE-2017-5638",
+   "product": "struts",
+   "remediation": "Atualize o Struts imediatamente.",
+   "severity": "critica",
+   "title": "Apache Struts2 — RCE via Content-Type (Equifax)"
+  },
+  {
+   "affected": ">=2.0.0,<2.17.0",
+   "check": "versao",
+   "cve": "CVE-2021-44228",
+   "product": "log4j",
+   "remediation": "Atualize o Log4j para 2.17.1+ (ou 2.12.4/2.3.2 nas linhas antigas).",
+   "severity": "critica",
+   "title": "Log4Shell — RCE via lookup JNDI"
+  },
+  {
+   "affected": ">=5.3.0,<5.3.18",
+   "check": "versao",
+   "cve": "CVE-2022-22965",
+   "product": "spring",
+   "remediation": "Atualize o Spring Framework (5.3.18+/5.2.20+).",
+   "severity": "critica",
+   "title": "Spring4Shell — RCE via data binding"
+  },
+  {
+   "affected": ">=8.1.0,<8.1.29",
+   "check": "versao",
+   "cve": "CVE-2024-4577",
+   "product": "php",
+   "remediation": "Atualize o PHP (8.1.29/8.2.20/8.3.8+) e evite modo CGI.",
+   "severity": "critica",
+   "title": "PHP CGI (Windows) — argument injection/RCE"
+  },
+  {
+   "affected": ">=7.1.0,<7.3.11",
+   "check": "versao",
+   "cve": "CVE-2019-11043",
+   "product": "php",
+   "remediation": "Atualize o PHP e revise a configuração do nginx/FPM.",
+   "severity": "critica",
+   "title": "PHP-FPM — RCE via underflow em path info"
+  },
+  {
+   "affected": ">=1.0.1,<1.0.1g",
+   "check": "versao",
+   "cve": "CVE-2014-0160",
+   "product": "openssl",
+   "remediation": "Atualize o OpenSSL e revogue/reemita certificados e chaves.",
+   "severity": "critica",
+   "title": "Heartbleed — vazamento de memória do servidor"
+  },
+  {
+   "affected": ">=3.0.0,<3.0.7",
+   "check": "versao",
+   "cve": "CVE-2022-3602",
+   "product": "openssl",
+   "remediation": "Atualize para 3.0.7 ou superior.",
+   "severity": "alta",
+   "title": "OpenSSL 3.0.x < 3.0.7 — buffer overrun na verificação X.509"
+  },
+  {
+   "affected": "",
+   "check": "porta",
+   "cve": "CVE-2017-0144",
+   "port": 445,
+   "product": "microsoft-ds",
+   "remediation": "Desabilite SMBv1, aplique MS17-010 e nunca exponha SMB à internet.",
+   "severity": "critica",
+   "title": "SMBv1 exposto — superfície do EternalBlue"
+  },
+  {
+   "affected": "",
+   "check": "porta",
+   "cve": "CVE-2019-0708",
+   "port": 3389,
+   "product": "rdp",
+   "remediation": "Mantenha o Windows atualizado, exija NLA e restrinja RDP por VPN/firewall.",
+   "severity": "critica",
+   "title": "RDP exposto — superfície do BlueKeep"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-44487",
+   "product": "http2",
+   "remediation": "Atualize o servidor HTTP/2 e limite resets/streams por conexão.",
+   "severity": "media",
+   "title": "HTTP/2 Rapid Reset — verifique mitigação do servidor"
+  },
+  {
+   "affected": "<7.0.2",
+   "check": "versao",
+   "cve": "CVE-2021-21972",
+   "product": "vsphere",
+   "remediation": "Atualize o vCenter e restrinja o acesso à interface de gestão.",
+   "severity": "critica",
+   "title": "VMware vCenter — RCE sem autenticação no vROps"
+  },
+  {
+   "affected": "<2023.0.1",
+   "check": "versao",
+   "cve": "CVE-2023-34362",
+   "product": "moveit",
+   "remediation": "Atualize o MOVEit e audite indicadores de comprometimento.",
+   "severity": "critica",
+   "title": "MOVEit Transfer — SQLi/RCE explorado em massa"
+  },
+  {
+   "affected": ">=8.0.0,<8.5.2",
+   "check": "versao",
+   "cve": "CVE-2023-22515",
+   "product": "confluence",
+   "remediation": "Atualize o Confluence imediatamente e audite contas admin.",
+   "severity": "critica",
+   "title": "Confluence Data Center/Server — criação de admin sem auth"
+  },
+  {
+   "affected": "<7.4.3",
+   "check": "versao",
+   "cve": "CVE-2024-21762",
+   "product": "fortios",
+   "remediation": "Atualize o FortiOS e restrinja a SSL VPN.",
+   "severity": "critica",
+   "title": "FortiOS SSL VPN — escrita fora dos limites (RCE pré-auth)"
+  },
+  {
+   "affected": ">=10.2.0,<11.1.2",
+   "check": "versao",
+   "cve": "CVE-2024-3400",
+   "product": "pan-os",
+   "remediation": "Atualize o PAN-OS e audite indicadores de comprometimento.",
+   "severity": "critica",
+   "title": "PAN-OS GlobalProtect — command injection pré-auth"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-20198",
+   "product": "cisco-ios-xe",
+   "remediation": "Atualize o IOS XE e desabilite a Web UI se não for necessária.",
+   "severity": "critica",
+   "title": "Cisco IOS XE Web UI — criação de admin sem auth"
+  },
+  {
+   "affected": ">=7.0.0,<7.0.7",
+   "check": "versao",
+   "cve": "CVE-2022-40684",
+   "product": "fortios",
+   "remediation": "Atualize e restrinja a interface de gestão.",
+   "severity": "critica",
+   "title": "FortiOS/FortiProxy — bypass de autenticação administrativa"
+  },
+  {
+   "affected": ">=5.4.0,<6.0.5",
+   "check": "versao",
+   "cve": "CVE-2018-13379",
+   "product": "fortios",
+   "remediation": "Atualize o FortiOS e rotacione credenciais VPN.",
+   "severity": "critica",
+   "title": "FortiOS SSL VPN — leitura de arquivos de sessão"
+  },
+  {
+   "affected": "<9.0.3",
+   "check": "versao",
+   "cve": "CVE-2019-11510",
+   "product": "pulse",
+   "remediation": "Atualize e rotacione credenciais.",
+   "severity": "critica",
+   "title": "Pulse Connect Secure — leitura arbitrária de arquivos"
+  },
+  {
+   "affected": "<14.1.8.50",
+   "check": "versao",
+   "cve": "CVE-2023-4966",
+   "product": "citrix",
+   "remediation": "Atualize o NetScaler e invalide sessões ativas.",
+   "severity": "critica",
+   "title": "Citrix NetScaler — Citrix Bleed (roubo de sessão)"
+  },
+  {
+   "affected": "<13.0.47.24",
+   "check": "versao",
+   "cve": "CVE-2019-19781",
+   "product": "citrix",
+   "remediation": "Atualize o ADC/Gateway imediatamente.",
+   "severity": "critica",
+   "title": "Citrix ADC/Gateway — path traversal e RCE"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2021-26855",
+   "product": "exchange",
+   "remediation": "Atualize o Exchange e audite webshells/indicadores.",
+   "severity": "critica",
+   "title": "Microsoft Exchange — ProxyLogon (SSRF pré-auth)"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-23397",
+   "product": "outlook",
+   "remediation": "Atualize o Office e bloqueie SMB de saída.",
+   "severity": "critica",
+   "title": "Microsoft Outlook — vazamento de hash Net-NTLMv2"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2020-1472",
+   "product": "netlogon",
+   "remediation": "Atualize os controladores de domínio e force RPC seguro.",
+   "severity": "critica",
+   "title": "Zerologon — elevação a Domain Admin"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2021-34527",
+   "product": "print-spooler",
+   "remediation": "Atualize o Windows e desabilite o spooler onde não imprime.",
+   "severity": "critica",
+   "title": "PrintNightmare — RCE/LPE no Print Spooler"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2022-30190",
+   "product": "msdt",
+   "remediation": "Atualize o Windows/Office e bloqueie macros da internet.",
+   "severity": "alta",
+   "title": "Follina — RCE via MSDT em documentos Office"
+  },
+  {
+   "affected": "<14.1.8.50",
+   "check": "versao",
+   "cve": "CVE-2023-3519",
+   "product": "citrix",
+   "remediation": "Atualize o NetScaler imediatamente.",
+   "severity": "critica",
+   "title": "Citrix NetScaler — RCE pré-auth"
+  },
+  {
+   "affected": "<7.6.1",
+   "check": "versao",
+   "cve": "CVE-2024-47575",
+   "product": "fortimanager",
+   "remediation": "Atualize o FortiManager e restrinja a gestão.",
+   "severity": "critica",
+   "title": "FortiManager — RCE pré-auth (FortiJump)"
+  },
+  {
+   "affected": "<22.7.2.5",
+   "check": "versao",
+   "cve": "CVE-2025-0282",
+   "product": "ivanti",
+   "remediation": "Atualize o Ivanti e audite indicadores.",
+   "severity": "critica",
+   "title": "Ivanti Connect Secure — stack overflow pré-auth"
+  },
+  {
+   "affected": "<22.6.1",
+   "check": "versao",
+   "cve": "CVE-2024-21887",
+   "product": "ivanti",
+   "remediation": "Atualize o Ivanti imediatamente.",
+   "severity": "critica",
+   "title": "Ivanti Connect Secure — command injection autenticado"
+  },
+  {
+   "affected": "<22.6.1",
+   "check": "versao",
+   "cve": "CVE-2023-46805",
+   "product": "ivanti",
+   "remediation": "Atualize o Ivanti imediatamente.",
+   "severity": "critica",
+   "title": "Ivanti Connect Secure — bypass de autenticação"
+  },
+  {
+   "affected": "<7.13.0",
+   "check": "versao",
+   "cve": "CVE-2021-26084",
+   "product": "confluence",
+   "remediation": "Atualize o Confluence.",
+   "severity": "critica",
+   "title": "Confluence — OGNL injection sem autenticação"
+  },
+  {
+   "affected": "<7.18.0",
+   "check": "versao",
+   "cve": "CVE-2022-26134",
+   "product": "confluence",
+   "remediation": "Atualize o Confluence.",
+   "severity": "critica",
+   "title": "Confluence — OGNL injection sem autenticação"
+  },
+  {
+   "affected": "<7.0.2",
+   "check": "versao",
+   "cve": "CVE-2021-21985",
+   "product": "vsphere",
+   "remediation": "Atualize o vCenter.",
+   "severity": "critica",
+   "title": "VMware vCenter — RCE no plugin vSAN"
+  },
+  {
+   "affected": "<15.1.0.4",
+   "check": "versao",
+   "cve": "CVE-2020-5902",
+   "product": "f5-bigip",
+   "remediation": "Atualize o BIG-IP e restrinja o TMUI.",
+   "severity": "critica",
+   "title": "F5 BIG-IP TMUI — RCE sem autenticação"
+  },
+  {
+   "affected": "<16.1.2.2",
+   "check": "versao",
+   "cve": "CVE-2022-1388",
+   "product": "f5-bigip",
+   "remediation": "Atualize o BIG-IP.",
+   "severity": "critica",
+   "title": "F5 BIG-IP — bypass de autenticação e RCE"
+  },
+  {
+   "affected": "<7.2.5",
+   "check": "versao",
+   "cve": "CVE-2023-27997",
+   "product": "fortios",
+   "remediation": "Atualize o FortiOS.",
+   "severity": "critica",
+   "title": "FortiOS SSL VPN — heap overflow pré-auth"
+  },
+  {
+   "affected": "<7.2.3",
+   "check": "versao",
+   "cve": "CVE-2022-42475",
+   "product": "fortios",
+   "remediation": "Atualize o FortiOS e audite indicadores.",
+   "severity": "critica",
+   "title": "FortiOS SSL VPN — heap overflow explorado"
+  },
+  {
+   "affected": "<9.6",
+   "check": "versao",
+   "cve": "CVE-2023-48788",
+   "product": "openssh",
+   "remediation": "Atualize cliente/servidor SSH para 9.6+.",
+   "severity": "media",
+   "title": "SSH Terrapin — downgrade de integridade do transporte"
+  },
+  {
+   "affected": ">=5.6.0,<=5.6.1",
+   "check": "versao",
+   "cve": "CVE-2024-3094",
+   "product": "xz",
+   "remediation": "Faça downgrade para versão limpa da distribuição e audite o host.",
+   "severity": "critica",
+   "title": "XZ Utils 5.6.0/5.6.1 — backdoor na cadeia de suprimentos"
+  },
+  {
+   "affected": "<1.9.5",
+   "check": "versao",
+   "cve": "CVE-2021-3156",
+   "product": "sudo",
+   "remediation": "Atualize o sudo.",
+   "severity": "alta",
+   "title": "Sudo Baron Samedit — LPE para root"
+  },
+  {
+   "affected": ">=5.8,<5.16.11",
+   "check": "versao",
+   "cve": "CVE-2022-0847",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Dirty Pipe — sobrescrita de arquivos somente leitura"
+  },
+  {
+   "affected": "<0.120",
+   "check": "versao",
+   "cve": "CVE-2021-4034",
+   "product": "polkit",
+   "remediation": "Atualize o polkit.",
+   "severity": "alta",
+   "title": "PwnKit — LPE para root via pkexec"
+  },
+  {
+   "affected": ">=5.14,<6.7.2",
+   "check": "versao",
+   "cve": "CVE-2024-1086",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux netfilter — LPE para root"
+  },
+  {
+   "affected": "<4.8.3",
+   "check": "versao",
+   "cve": "CVE-2016-5195",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Dirty COW — LPE clássico do kernel"
+  },
+  {
+   "affected": "",
+   "check": "porta",
+   "cve": "CVE-2020-0796",
+   "port": 445,
+   "product": "microsoft-ds",
+   "remediation": "Atualize o Windows e restrinja SMB.",
+   "severity": "critica",
+   "title": "SMBGhost — RCE no SMBv3"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-20269",
+   "product": "cisco-asa",
+   "remediation": "Atualize o ASA/FTD e exija MFA na VPN.",
+   "severity": "critica",
+   "title": "Cisco ASA/FTD VPN — brute force e hijack de sessão"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2020-3452",
+   "product": "cisco-asa",
+   "remediation": "Atualize o ASA/FTD.",
+   "severity": "alta",
+   "title": "Cisco ASA/FTD — leitura de arquivos via WebVPN"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2018-0101",
+   "product": "cisco-asa",
+   "remediation": "Atualize o ASA.",
+   "severity": "critica",
+   "title": "Cisco ASA — DoS/RCE no XML do WebVPN"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2024-20353",
+   "product": "cisco-asa",
+   "remediation": "Atualize o ASA/FTD.",
+   "severity": "alta",
+   "title": "Cisco ASA/FTD — DoS persistente em VPN"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2021-20090",
+   "product": "buffalo",
+   "remediation": "Atualize o firmware do roteador e troque a senha admin.",
+   "severity": "critica",
+   "title": "Buffalo/Arcadyan — bypass de autenticação em roteadores"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2017-17215",
+   "product": "huawei",
+   "remediation": "Atualize/substitua o roteador e desabilite UPnP da WAN.",
+   "severity": "critica",
+   "title": "Huawei HG532 — RCE via UPnP (Mirai)"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2021-35394",
+   "product": "realtek",
+   "remediation": "Atualize o firmware do equipamento.",
+   "severity": "critica",
+   "title": "Realtek SDK — RCE em roteadores/ONTs"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-1389",
+   "product": "tp-link",
+   "remediation": "Atualize o firmware do roteador.",
+   "severity": "critica",
+   "title": "TP-Link Archer AX21 — command injection sem auth"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2024-3273",
+   "product": "d-link",
+   "remediation": "Desconecte/substitua NAS sem suporte.",
+   "severity": "critica",
+   "title": "D-Link NAS antigos — RCE sem autenticação"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2022-30525",
+   "product": "zyxel",
+   "remediation": "Atualize o firmware Zyxel.",
+   "severity": "critica",
+   "title": "Zyxel firewall — command injection sem auth"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2023-28771",
+   "product": "zyxel",
+   "remediation": "Atualize o firmware Zyxel.",
+   "severity": "critica",
+   "title": "Zyxel — command injection sem auth em IKEv2"
+  },
+  {
+   "affected": "<6.2.4",
+   "check": "versao",
+   "cve": "CVE-2020-12800",
+   "product": "fortios",
+   "remediation": "Atualize o FortiOS e revise o 2FA.",
+   "severity": "critica",
+   "title": "FortiOS SSL VPN — bypass de 2FA"
+  },
+  {
+   "affected": "<9.0.0",
+   "check": "versao",
+   "cve": "CVE-2019-1579",
+   "product": "pan-os",
+   "remediation": "Atualize o PAN-OS.",
+   "severity": "critica",
+   "title": "PAN-OS GlobalProtect — RCE pré-auth"
+  },
+  {
+   "affected": ">=11.2.0,<11.2.4",
+   "check": "versao",
+   "cve": "CVE-2024-0012",
+   "product": "pan-os",
+   "remediation": "Atualize o PAN-OS e restrinja a gestão.",
+   "severity": "critica",
+   "title": "PAN-OS management — bypass de autenticação"
+  },
+  {
+   "affected": ">=11.2.0,<11.2.4",
+   "check": "versao",
+   "cve": "CVE-2024-9474",
+   "product": "pan-os",
+   "remediation": "Atualize o PAN-OS.",
+   "severity": "alta",
+   "title": "PAN-OS — escalação de privilégio administrativa"
+  },
+  {
+   "affected": "<23.3.36",
+   "check": "versao",
+   "cve": "CVE-2023-47246",
+   "product": "sysaid",
+   "remediation": "Atualize o SysAid.",
+   "severity": "critica",
+   "title": "SysAid — path traversal e upload/RCE"
+  },
+  {
+   "affected": "<23.9.8",
+   "check": "versao",
+   "cve": "CVE-2024-1709",
+   "product": "screenconnect",
+   "remediation": "Atualize o ScreenConnect imediatamente.",
+   "severity": "critica",
+   "title": "ConnectWise ScreenConnect — bypass de setup/RCE"
+  },
+  {
+   "affected": "<23.9.8",
+   "check": "versao",
+   "cve": "CVE-2024-1708",
+   "product": "screenconnect",
+   "remediation": "Atualize o ScreenConnect.",
+   "severity": "alta",
+   "title": "ScreenConnect — path traversal"
+  },
+  {
+   "affected": "<9.3",
+   "check": "versao",
+   "cve": "CVE-2023-38408",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "alta",
+   "title": "OpenSSH ssh-agent — RCE via PKCS#11"
+  },
+  {
+   "affected": "<7.8",
+   "check": "versao",
+   "cve": "CVE-2018-15473",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "media",
+   "title": "OpenSSH — enumeração de usuários"
+  },
+  {
+   "affected": "<7.1",
+   "check": "versao",
+   "cve": "CVE-2016-0777",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "alta",
+   "title": "OpenSSH roaming — vazamento de memória do cliente"
+  },
+  {
+   "affected": "<8.5",
+   "check": "versao",
+   "cve": "CVE-2021-28041",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "media",
+   "title": "OpenSSH ssh-agent — double free"
+  },
+  {
+   "affected": "<7.9",
+   "check": "versao",
+   "cve": "CVE-2019-6111",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH e prefira sftp/rsync.",
+   "severity": "media",
+   "title": "OpenSSH scp — sobrescrita de arquivos"
+  },
+  {
+   "affected": "<7.6",
+   "check": "versao",
+   "cve": "CVE-2017-15906",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "media",
+   "title": "OpenSSH sftp-server — escrita somente leitura contornável"
+  },
+  {
+   "affected": "<7.4",
+   "check": "versao",
+   "cve": "CVE-2016-10009",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "alta",
+   "title": "OpenSSH — escalação via LD_PRELOAD em portas privilegiadas"
+  },
+  {
+   "affected": "<6.9",
+   "check": "versao",
+   "cve": "CVE-2015-5600",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH e limite tentativas.",
+   "severity": "media",
+   "title": "OpenSSH — MaxAuthTries contornável (brute force)"
+  },
+  {
+   "affected": "<2.39",
+   "check": "versao",
+   "cve": "CVE-2023-6246",
+   "product": "glibc",
+   "remediation": "Atualize a glibc pela distribuição.",
+   "severity": "alta",
+   "title": "glibc syslog — heap overflow/LPE"
+  },
+  {
+   "affected": "<5.13.4",
+   "check": "versao",
+   "cve": "CVE-2021-33909",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Sequoia — LPE via filesystem"
+  },
+  {
+   "affected": "<5.18.1",
+   "check": "versao",
+   "cve": "CVE-2022-32250",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux netfilter — use-after-free/LPE"
+  },
+  {
+   "affected": "<6.3.1",
+   "check": "versao",
+   "cve": "CVE-2023-32233",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux netfilter — use-after-free/LPE"
+  },
+  {
+   "affected": "<6.7.5",
+   "check": "versao",
+   "cve": "CVE-2024-26581",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux nftables — use-after-free/LPE"
+  },
+  {
+   "affected": "<4.13.1",
+   "check": "versao",
+   "cve": "CVE-2017-1000253",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux PIE — stack corruption/LPE"
+  },
+  {
+   "affected": "<4.9.11",
+   "check": "versao",
+   "cve": "CVE-2017-6074",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux DCCP — double free/LPE"
+  },
+  {
+   "affected": "<4.8.13",
+   "check": "versao",
+   "cve": "CVE-2016-8655",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux AF_PACKET — race/LPE"
+  },
+  {
+   "affected": "<5.16.2",
+   "check": "versao",
+   "cve": "CVE-2022-0185",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux filesystem context — heap overflow/LPE"
+  },
+  {
+   "affected": "<5.12.4",
+   "check": "versao",
+   "cve": "CVE-2021-22555",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux netfilter compat — heap overflow/LPE"
+  },
+  {
+   "affected": "<5.8.10",
+   "check": "versao",
+   "cve": "CVE-2020-14386",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux AF_PACKET — overflow/LPE"
+  },
+  {
+   "affected": "<5.1.17",
+   "check": "versao",
+   "cve": "CVE-2019-13272",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux PTRACE_TRACEME — LPE"
+  },
+  {
+   "affected": "<4.14.8",
+   "check": "versao",
+   "cve": "CVE-2017-16995",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux eBPF — LPE"
+  },
+  {
+   "affected": "<5.16.5",
+   "check": "versao",
+   "cve": "CVE-2022-23222",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux eBPF — overflow/LPE"
+  },
+  {
+   "affected": "<6.3.5",
+   "check": "versao",
+   "cve": "CVE-2023-2163",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "alta",
+   "title": "Linux eBPF — LPE"
+  },
+  {
+   "affected": "<6.7.2",
+   "check": "versao",
+   "cve": "CVE-2024-0565",
+   "product": "linux-kernel",
+   "remediation": "Atualize o kernel.",
+   "severity": "media",
+   "title": "Linux ksmbd — vazamento de informação"
+  },
+  {
+   "affected": "",
+   "check": "porta",
+   "cve": "CVE-2018-7492",
+   "port": 445,
+   "product": "microsoft-ds",
+   "remediation": "Revise permissões de compartilhamentos SMB.",
+   "severity": "alta",
+   "title": "SMB — escrita em compartilhamentos mal configurados"
+  },
+  {
+   "affected": "",
+   "check": "porta",
+   "cve": "CVE-2020-1301",
+   "port": 445,
+   "product": "microsoft-ds",
+   "remediation": "Atualize o Windows e restrinja SMB.",
+   "severity": "critica",
+   "title": "SMBv3 — RCE no cliente/servidor"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2021-31166",
+   "product": "http-sys",
+   "remediation": "Atualize o Windows.",
+   "severity": "critica",
+   "title": "HTTP.sys — RCE pré-auth no Windows"
+  },
+  {
+   "affected": "",
+   "check": "manual",
+   "cve": "CVE-2022-21907",
+   "product": "http-sys",
+   "remediation": "Atualize o Windows.",
+   "severity": "critica",
+   "title": "HTTP.sys — RCE wormable"
+  },
+  {
+   "affected": ">=7.5,<=8.5",
+   "check": "versao",
+   "cve": "CVE-2015-1635",
+   "product": "microsoft-iis",
+   "remediation": "Atualize o Windows/IIS.",
+   "severity": "critica",
+   "title": "IIS HTTP.sys — RCE via Range header"
+  },
+  {
+   "affected": "==6.0",
+   "check": "versao",
+   "cve": "CVE-2017-7269",
+   "product": "microsoft-iis",
+   "remediation": "Descomissione IIS 6.0.",
+   "severity": "critica",
+   "title": "IIS 6.0 WebDAV — buffer overflow/RCE"
+  },
+  {
+   "affected": ">=3.1.0,<3.1.1",
+   "check": "versao",
+   "cve": "CVE-2022-22947",
+   "product": "spring",
+   "remediation": "Atualize e proteja endpoints Actuator.",
+   "severity": "critica",
+   "title": "Spring Cloud Gateway — RCE via Actuator"
+  },
+  {
+   "affected": "<3.2.3",
+   "check": "versao",
+   "cve": "CVE-2022-22963",
+   "product": "spring",
+   "remediation": "Atualize o Spring Cloud Function.",
+   "severity": "critica",
+   "title": "Spring Cloud Function — RCE via SpEL"
+  },
+  {
+   "affected": ">=5.0.0,<5.0.6",
+   "check": "versao",
+   "cve": "CVE-2018-1273",
+   "product": "spring",
+   "remediation": "Atualize o Spring Data.",
+   "severity": "critica",
+   "title": "Spring Data Commons — RCE via property binding"
+  },
+  {
+   "affected": "<4.3.16",
+   "check": "versao",
+   "cve": "CVE-2017-8046",
+   "product": "spring",
+   "remediation": "Atualize o Spring Data REST.",
+   "severity": "critica",
+   "title": "Spring Data REST — RCE via JSON Patch"
+  },
+  {
+   "affected": "<5.3.0",
+   "check": "versao",
+   "cve": "CVE-2016-1000027",
+   "product": "spring",
+   "remediation": "Atualize o Spring Framework.",
+   "severity": "alta",
+   "title": "Spring Framework — desserialização remota"
+  },
+  {
+   "affected": ">=6.1.0,<6.1.4",
+   "check": "versao",
+   "cve": "CVE-2024-22243",
+   "product": "spring",
+   "remediation": "Atualize o Spring Framework.",
+   "severity": "alta",
+   "title": "Spring Framework — open redirect/SSRF via UriComponentsBuilder"
+  },
+  {
+   "affected": "<4.0.2",
+   "check": "versao",
+   "cve": "CVE-2023-20860",
+   "product": "spring",
+   "remediation": "Atualize o Spring Framework.",
+   "severity": "alta",
+   "title": "Spring Framework — mismatch de padrão pode vazar rotas"
+  },
+  {
+   "affected": ">=5.3.0,<5.3.20",
+   "check": "versao",
+   "cve": "CVE-2022-22970",
+   "product": "spring",
+   "remediation": "Atualize o Spring Framework.",
+   "severity": "media",
+   "title": "Spring Framework — upload DoS"
+  },
+  {
+   "affected": ">=6.0.0,<6.0.13",
+   "check": "versao",
+   "cve": "CVE-2023-34035",
+   "product": "spring",
+   "remediation": "Atualize o Spring Security.",
+   "severity": "media",
+   "title": "Spring Security — autorização incorreta em path"
+  },
+  {
+   "affected": ">=6.2.0,<6.2.2",
+   "check": "versao",
+   "cve": "CVE-2024-22257",
+   "product": "spring",
+   "remediation": "Atualize o Spring Security.",
+   "severity": "alta",
+   "title": "Spring Security — broken access control"
+  },
+  {
+   "affected": ">=5.7.0,<5.7.5",
+   "check": "versao",
+   "cve": "CVE-2022-31690",
+   "product": "spring",
+   "remediation": "Atualize o Spring Security.",
+   "severity": "critica",
+   "title": "Spring Security OAuth2 — RCE via authorization server"
+  },
+  {
+   "affected": "<5.3.5",
+   "check": "versao",
+   "cve": "CVE-2021-22112",
+   "product": "spring",
+   "remediation": "Atualize o Spring Security.",
+   "severity": "media",
+   "title": "Spring Security — autenticação incorreta"
+  },
+  {
+   "affected": "<2.2.6",
+   "check": "versao",
+   "cve": "CVE-2020-5407",
+   "product": "spring",
+   "remediation": "Atualize o Spring Cloud Config.",
+   "severity": "alta",
+   "title": "Spring Cloud Config — path traversal"
+  },
+  {
+   "affected": "<2.1.2",
+   "check": "versao",
+   "cve": "CVE-2019-3799",
+   "product": "spring",
+   "remediation": "Atualize o Spring Cloud Config.",
+   "severity": "alta",
+   "title": "Spring Cloud Config — path traversal"
+  },
+  {
+   "affected": "<4.3.9",
+   "check": "versao",
+   "cve": "CVE-2017-4971",
+   "product": "spring",
+   "remediation": "Atualize o Spring Web Flow.",
+   "severity": "critica",
+   "title": "Spring Web Flow — RCE via data binding"
+  },
+  {
+   "affected": "<2.7.9",
+   "check": "versao",
+   "cve": "CVE-2016-9879",
+   "product": "jackson",
+   "remediation": "Atualize o Jackson e bloqueie polymorphic typing inseguro.",
+   "severity": "critica",
+   "title": "Jackson-databind — desserialização/RCE"
+  },
+  {
+   "affected": "<2.8.9",
+   "check": "versao",
+   "cve": "CVE-2017-7525",
+   "product": "jackson",
+   "remediation": "Atualize o Jackson.",
+   "severity": "critica",
+   "title": "Jackson-databind — desserialização/RCE"
+  },
+  {
+   "affected": "<2.9.9",
+   "check": "versao",
+   "cve": "CVE-2019-14379",
+   "product": "jackson",
+   "remediation": "Atualize o Jackson.",
+   "severity": "critica",
+   "title": "Jackson-databind — desserialização/RCE"
+  },
+  {
+   "affected": "<2.9.10",
+   "check": "versao",
+   "cve": "CVE-2020-8840",
+   "product": "jackson",
+   "remediation": "Atualize o Jackson/XStream.",
+   "severity": "critica",
+   "title": "Jackson XStream — desserialização/RCE"
+  },
+  {
+   "affected": "<1.4.19",
+   "check": "versao",
+   "cve": "CVE-2021-39145",
+   "product": "xstream",
+   "remediation": "Atualize o XStream.",
+   "severity": "critica",
+   "title": "XStream — desserialização/RCE"
+  },
+  {
+   "affected": "<2.5.13",
+   "check": "versao",
+   "cve": "CVE-2017-9805",
+   "product": "struts",
+   "remediation": "Atualize o Struts.",
+   "severity": "critica",
+   "title": "Apache Struts REST — RCE via XStream"
+  },
+  {
+   "affected": "<1.2.5",
+   "check": "versao",
+   "cve": "CVE-2016-4437",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro e rotacione a chave rememberMe.",
+   "severity": "critica",
+   "title": "Apache Shiro rememberMe — desserialização/RCE"
+  },
+  {
+   "affected": "<1.13.0",
+   "check": "versao",
+   "cve": "CVE-2023-34478",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "alta",
+   "title": "Apache Shiro — path traversal/bypass"
+  },
+  {
+   "affected": "<1.5.3",
+   "check": "versao",
+   "cve": "CVE-2020-1957",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "critica",
+   "title": "Apache Shiro Spring — bypass de autenticação"
+  },
+  {
+   "affected": "<1.5.3",
+   "check": "versao",
+   "cve": "CVE-2020-11989",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "critica",
+   "title": "Apache Shiro — bypass de autenticação"
+  },
+  {
+   "affected": "<1.6.0",
+   "check": "versao",
+   "cve": "CVE-2020-13933",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "critica",
+   "title": "Apache Shiro — bypass de autenticação"
+  },
+  {
+   "affected": "<1.8.0",
+   "check": "versao",
+   "cve": "CVE-2021-41303",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "alta",
+   "title": "Apache Shiro — bypass de autenticação"
+  },
+  {
+   "affected": "<1.9.1",
+   "check": "versao",
+   "cve": "CVE-2022-32532",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "critica",
+   "title": "Apache Shiro — bypass via regex"
+  },
+  {
+   "affected": "<1.13.0",
+   "check": "versao",
+   "cve": "CVE-2023-46749",
+   "product": "shiro",
+   "remediation": "Atualize o Shiro.",
+   "severity": "alta",
+   "title": "Apache Shiro — path traversal/bypass"
+  },
+  {
+   "affected": "<8.3.0",
+   "check": "versao",
+   "cve": "CVE-2019-17558",
+   "product": "solr",
+   "remediation": "Atualize o Solr e restrinja o acesso.",
+   "severity": "critica",
+   "title": "Apache Solr — RCE via Velocity template"
+  },
+  {
+   "affected": "<7.1.0",
+   "check": "versao",
+   "cve": "CVE-2017-12629",
+   "product": "solr",
+   "remediation": "Atualize o Solr.",
+   "severity": "critica",
+   "title": "Apache Solr — XXE/RCE"
+  },
+  {
+   "affected": "<8.2.0",
+   "check": "versao",
+   "cve": "CVE-2019-0193",
+   "product": "solr",
+   "remediation": "Atualize o Solr.",
+   "severity": "critica",
+   "title": "Apache Solr DataImport — RCE"
+  },
+  {
+   "affected": "<8.8.2",
+   "check": "versao",
+   "cve": "CVE-2021-27905",
+   "product": "solr",
+   "remediation": "Atualize o Solr.",
+   "severity": "critica",
+   "title": "Apache Solr — SSRF"
+  },
+  {
+   "affected": "<5.13.0",
+   "check": "versao",
+   "cve": "CVE-2015-5346",
+   "product": "activemq",
+   "remediation": "Atualize o ActiveMQ.",
+   "severity": "critica",
+   "title": "Apache ActiveMQ — desserialização/RCE"
+  },
+  {
+   "affected": "<5.18.3",
+   "check": "versao",
+   "cve": "CVE-2023-46604",
+   "product": "activemq",
+   "remediation": "Atualize o ActiveMQ.",
+   "severity": "critica",
+   "title": "Apache ActiveMQ OpenWire — RCE pré-auth"
+  },
+  {
+   "affected": "<5.14.0",
+   "check": "versao",
+   "cve": "CVE-2016-3088",
+   "product": "activemq",
+   "remediation": "Atualize o ActiveMQ.",
+   "severity": "critica",
+   "title": "Apache ActiveMQ fileserver — upload/RCE"
+  },
+  {
+   "affected": "<5.17.3",
+   "check": "versao",
+   "cve": "CVE-2022-41678",
+   "product": "activemq",
+   "remediation": "Atualize o ActiveMQ.",
+   "severity": "alta",
+   "title": "Apache ActiveMQ Jolokia — RCE autenticado"
+  },
+  {
+   "affected": "<9.0.37",
+   "check": "versao",
+   "cve": "CVE-2020-13943",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat HTTP/2 — DoS"
+  },
+  {
+   "affected": "<9.0.44",
+   "check": "versao",
+   "cve": "CVE-2021-25122",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — request smuggling"
+  },
+  {
+   "affected": "<9.0.48",
+   "check": "versao",
+   "cve": "CVE-2021-30640",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<9.0.68",
+   "check": "versao",
+   "cve": "CVE-2022-42252",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — request smuggling"
+  },
+  {
+   "affected": "<9.0.83",
+   "check": "versao",
+   "cve": "CVE-2023-46589",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — request smuggling"
+  },
+  {
+   "affected": "<9.0.86",
+   "check": "versao",
+   "cve": "CVE-2024-23672",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat WebSocket — DoS"
+  },
+  {
+   "affected": "<9.0.90",
+   "check": "versao",
+   "cve": "CVE-2024-34750",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat HTTP/2 — DoS"
+  },
+  {
+   "affected": "<9.0.98",
+   "check": "versao",
+   "cve": "CVE-2024-50379",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "critica",
+   "title": "Apache Tomcat — race condition/RCE em filesystem case-insensitive"
+  },
+  {
+   "affected": "<9.0.104",
+   "check": "versao",
+   "cve": "CVE-2025-31650",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — tratamento incorreto de headers"
+  },
+  {
+   "affected": "<9.0.18",
+   "check": "versao",
+   "cve": "CVE-2019-0232",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat e desabilite CGI.",
+   "severity": "critica",
+   "title": "Apache Tomcat CGI (Windows) — RCE"
+  },
+  {
+   "affected": "<8.5.20",
+   "check": "versao",
+   "cve": "CVE-2017-12615",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat e desabilite PUT.",
+   "severity": "critica",
+   "title": "Apache Tomcat — upload via PUT/RCE"
+  },
+  {
+   "affected": "<8.5.20",
+   "check": "versao",
+   "cve": "CVE-2017-12617",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "critica",
+   "title": "Apache Tomcat — upload via PUT/RCE"
+  },
+  {
+   "affected": "<8.5.7",
+   "check": "versao",
+   "cve": "CVE-2016-8735",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "critica",
+   "title": "Apache Tomcat JMX — RCE"
+  },
+  {
+   "affected": "<9.0.16",
+   "check": "versao",
+   "cve": "CVE-2019-10072",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via HTTP/2"
+  },
+  {
+   "affected": "<9.0.35",
+   "check": "versao",
+   "cve": "CVE-2020-9484",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "critica",
+   "title": "Apache Tomcat — desserialização de sessão/RCE"
+  },
+  {
+   "affected": "<9.0.49",
+   "check": "versao",
+   "cve": "CVE-2021-33037",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<9.0.55",
+   "check": "versao",
+   "cve": "CVE-2021-42340",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via upload"
+  },
+  {
+   "affected": "<9.0.58",
+   "check": "versao",
+   "cve": "CVE-2022-23181",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — race condition em sessão"
+  },
+  {
+   "affected": "<9.0.65",
+   "check": "versao",
+   "cve": "CVE-2022-34305",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat e remova exemplos.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS em exemplos"
+  },
+  {
+   "affected": "<9.0.72",
+   "check": "versao",
+   "cve": "CVE-2023-24998",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via upload"
+  },
+  {
+   "affected": "<9.0.74",
+   "check": "versao",
+   "cve": "CVE-2023-28708",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<9.0.79",
+   "check": "versao",
+   "cve": "CVE-2023-41080",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — open redirect"
+  },
+  {
+   "affected": "<9.0.81",
+   "check": "versao",
+   "cve": "CVE-2023-42795",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — vazamento entre contextos"
+  },
+  {
+   "affected": "<9.0.83",
+   "check": "versao",
+   "cve": "CVE-2023-45648",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<9.0.86",
+   "check": "versao",
+   "cve": "CVE-2024-24549",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via POST grande"
+  },
+  {
+   "affected": "<9.0.98",
+   "check": "versao",
+   "cve": "CVE-2024-52316",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<9.0.99",
+   "check": "versao",
+   "cve": "CVE-2024-56337",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — race condition"
+  },
+  {
+   "affected": "<9.0.105",
+   "check": "versao",
+   "cve": "CVE-2025-49124",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via CGI"
+  },
+  {
+   "affected": "<9.0.105",
+   "check": "versao",
+   "cve": "CVE-2025-49125",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — bypass de segurança"
+  },
+  {
+   "affected": "<8.5.32",
+   "check": "versao",
+   "cve": "CVE-2018-8014",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat CORS — vazamento"
+  },
+  {
+   "affected": "<8.5.33",
+   "check": "versao",
+   "cve": "CVE-2018-8037",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — redirect incorreto"
+  },
+  {
+   "affected": "<8.5.29",
+   "check": "versao",
+   "cve": "CVE-2018-1305",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via HTTP/2"
+  },
+  {
+   "affected": "<8.5.29",
+   "check": "versao",
+   "cve": "CVE-2018-1304",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<8.5.15",
+   "check": "versao",
+   "cve": "CVE-2017-7674",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<8.5.12",
+   "check": "versao",
+   "cve": "CVE-2017-5648",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de sessão"
+  },
+  {
+   "affected": "<8.5.8",
+   "check": "versao",
+   "cve": "CVE-2016-6816",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<8.5.5",
+   "check": "versao",
+   "cve": "CVE-2016-5388",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<8.5.3",
+   "check": "versao",
+   "cve": "CVE-2016-3092",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via upload"
+  },
+  {
+   "affected": "<8.5.0",
+   "check": "versao",
+   "cve": "CVE-2016-0706",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<8.0.28",
+   "check": "versao",
+   "cve": "CVE-2015-5174",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<8.0.15",
+   "check": "versao",
+   "cve": "CVE-2014-7810",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — bypass de autenticação"
+  },
+  {
+   "affected": "<8.0.9",
+   "check": "versao",
+   "cve": "CVE-2014-0230",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — DoS"
+  },
+  {
+   "affected": "<8.0.9",
+   "check": "versao",
+   "cve": "CVE-2014-0227",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<8.0.4",
+   "check": "versao",
+   "cve": "CVE-2014-0099",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via upload"
+  },
+  {
+   "affected": "<7.0.50",
+   "check": "versao",
+   "cve": "CVE-2013-4590",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.47",
+   "check": "versao",
+   "cve": "CVE-2013-4286",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.42",
+   "check": "versao",
+   "cve": "CVE-2013-4122",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.40",
+   "check": "versao",
+   "cve": "CVE-2013-2071",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.40",
+   "check": "versao",
+   "cve": "CVE-2013-2067",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.33",
+   "check": "versao",
+   "cve": "CVE-2012-4431",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.30",
+   "check": "versao",
+   "cve": "CVE-2012-3543",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.26",
+   "check": "versao",
+   "cve": "CVE-2012-0022",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "alta",
+   "title": "Apache Tomcat — DoS via hash collision"
+  },
+  {
+   "affected": "<7.0.23",
+   "check": "versao",
+   "cve": "CVE-2011-3375",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.22",
+   "check": "versao",
+   "cve": "CVE-2011-3190",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — DoS"
+  },
+  {
+   "affected": "<7.0.20",
+   "check": "versao",
+   "cve": "CVE-2011-2729",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.20",
+   "check": "versao",
+   "cve": "CVE-2011-2481",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.12",
+   "check": "versao",
+   "cve": "CVE-2011-1184",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<7.0.12",
+   "check": "versao",
+   "cve": "CVE-2011-1088",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.6",
+   "check": "versao",
+   "cve": "CVE-2010-4172",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.6",
+   "check": "versao",
+   "cve": "CVE-2010-4170",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<7.0.5",
+   "check": "versao",
+   "cve": "CVE-2010-4094",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.27",
+   "check": "versao",
+   "cve": "CVE-2010-1157",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.26",
+   "check": "versao",
+   "cve": "CVE-2010-0738",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.24",
+   "check": "versao",
+   "cve": "CVE-2009-4189",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.24",
+   "check": "versao",
+   "cve": "CVE-2009-4188",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.21",
+   "check": "versao",
+   "cve": "CVE-2009-3548",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.21",
+   "check": "versao",
+   "cve": "CVE-2009-2693",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.19",
+   "check": "versao",
+   "cve": "CVE-2009-0783",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.18",
+   "check": "versao",
+   "cve": "CVE-2008-5658",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.18",
+   "check": "versao",
+   "cve": "CVE-2008-5515",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.18",
+   "check": "versao",
+   "cve": "CVE-2008-2370",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.16",
+   "check": "versao",
+   "cve": "CVE-2008-1232",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.14",
+   "check": "versao",
+   "cve": "CVE-2007-3385",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<6.0.14",
+   "check": "versao",
+   "cve": "CVE-2007-3382",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.13",
+   "check": "versao",
+   "cve": "CVE-2007-2450",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.13",
+   "check": "versao",
+   "cve": "CVE-2007-1860",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<6.0.13",
+   "check": "versao",
+   "cve": "CVE-2007-1358",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-7195",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — XSS"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-7196",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-7197",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-6839",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-6837",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.21",
+   "check": "versao",
+   "cve": "CVE-2006-6836",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.18",
+   "check": "versao",
+   "cve": "CVE-2006-5461",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.18",
+   "check": "versao",
+   "cve": "CVE-2006-3835",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<5.5.17",
+   "check": "versao",
+   "cve": "CVE-2006-3738",
+   "product": "tomcat",
+   "remediation": "Atualize o Tomcat.",
+   "severity": "media",
+   "title": "Apache Tomcat — vazamento de informação"
+  }
+ ],
+ "schema": 1,
+ "source": "Curadoria manual de CVEs públicas bem conhecidas (NVD). Verificação sempre segura: versão/banner/resposta, sem exploração destrutiva.",
+ "updated": "2026-12-09"
+}

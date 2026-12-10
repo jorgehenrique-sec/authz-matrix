@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authz-matrix"
+version = "2.2.0"
+description = "Suíte de pentest autorizado com IA embutida: autorização (BOLA/BFLA/BOPLA), recon, injeção, fuzzing, caçador de falhas novas, CVEs, superfície, escopo declarado e auditoria. Português, nota A-F, CI, zero dependências."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Jorge Henrique Moreira e Silva"}]
+keywords = ["appsec", "api-security", "bola", "bfla", "bopla", "idor", "owasp", "pentest", "red-team", "blue-team", "xss", "sqli", "fuzzing", "cve", "port-scan", "recon"]
+dependencies = []
+
+[project.scripts]
+authz-matrix = "authz_matrix.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jorgehenrique-sec/authz-matrix"
+
+[tool.setuptools.packages.find]
+include = ["authz_matrix*"]
+
+[tool.setuptools.package-data]
+authz_matrix = ["data/*.json", "data/*.txt"]
