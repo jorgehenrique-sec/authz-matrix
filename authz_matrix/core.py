@@ -281,7 +281,9 @@ def validate_config(data: dict) -> Config:
         raise ValueError(f"max_requests deve ficar entre 1 e {MAX_REQUESTS_HARD}")
 
     suite = {name: data[name] for name in
-             ("recon", "injection", "fuzz", "cve", "hunter", "modules")
+             ("recon", "injection", "fuzz", "cve", "hunter", "advanced",
+              "crawl", "templates", "edge", "authn", "xss", "websocket",
+              "modules")
              if name in data}
     config = Config(base_url=base_url, identities=identities,
                     endpoints=endpoints, role_ranks=role_ranks,

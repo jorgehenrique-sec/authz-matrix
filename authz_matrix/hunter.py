@@ -397,13 +397,23 @@ class Hunter:
                 self.cases += parallel
                 if self.cases > self.max_cases:
                     continue
+                race_url = (self.base_url + path + "?" +
+                            urllib.parse.urlencode(query))
+
+                def _race(_):
+                    # Disparo simultâneo de verdade: sem o espaçamento
+                    # do rate-limit (senão vira sequencial e não testa
+                    # race). Orçamento/tetos continuam valendo.
+                    try:
+                        return self.fetch_url(
+                            race_url, method, data=data, headers={},
+                            paced=False)
+                    except TypeError:
+                        return self.fetch_url(
+                            race_url, method, data=data, headers={})
+
                 with ThreadPoolExecutor(max_workers=parallel) as pool:
-                    results = list(pool.map(
-                        lambda _: self.fetch_url(
-                            self.base_url + path + "?" +
-                            urllib.parse.urlencode(query),
-                            method, data=data, headers={}),
-                        range(parallel)))
+                    results = list(pool.map(_race, range(parallel)))
                 successes = [r for r in results
                              if r.status and r.status < 300]
                 if len(successes) > 1:

@@ -102,6 +102,22 @@ _FINGERPRINTS = [
     ("jenkins", re.compile(r"Jenkins[/ ](\d+\.\d+(?:\.\d+)?)", re.I)),
     ("gitlab", re.compile(r"GitLab[/ ](\d+\.\d+\.\d+)", re.I)),
     ("elasticsearch", re.compile(r'"number"\s*:\s*"(\d+\.\d+\.\d+)"')),
+    ("grafana", re.compile(r"Grafana[/ ]v?(\d+\.\d+\.\d+)", re.I)),
+    ("kibana", re.compile(r"Kibana[/ ]v?(\d+\.\d+\.\d+)", re.I)),
+    ("haproxy", re.compile(r"HAProxy(?: version)?[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("squid", re.compile(r"squid[/ ](\d+\.\d+(?:\.\d+)?)", re.I)),
+    ("rabbitmq", re.compile(r"RabbitMQ[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("mongodb", re.compile(r'"version"\s*:\s*"(\d+\.\d+\.\d+)"[^}]*MongoDB|MongoDB[/ ](\d+\.\d+\.\d+)', re.I)),
+    ("drupal", re.compile(r"Drupal (\d+\.\d+(?:\.\d+)?)", re.I)),
+    ("joomla", re.compile(r"Joomla!? (\d+\.\d+\.\d+)", re.I)),
+    ("solr", re.compile(r"(?:Apache )?Solr[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("activemq", re.compile(r"ActiveMQ[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("weblogic", re.compile(r"WebLogic(?: Server)?[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("wildfly", re.compile(r"WildFly[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("varnish", re.compile(r"varnish[/-](\d+\.\d+\.\d+)", re.I)),
+    ("openldap", re.compile(r"OpenLDAP[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("dovecot", re.compile(r"Dovecot[/ ](\d+\.\d+\.\d+)", re.I)),
+    ("memcached", re.compile(r"VERSION (\d+\.\d+\.\d+)", re.I)),
 ]
 
 
@@ -157,7 +173,7 @@ def fingerprint(banner: str) -> List[Tuple[str, str]]:
     for product, pattern in _FINGERPRINTS:
         match = pattern.search(banner or "")
         if match:
-            version = match.group(1) if match.groups() else ""
+            version = next((g for g in match.groups() if g), "")
             if (product, version) not in found:
                 found.append((product, version))
     return found

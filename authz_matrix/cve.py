@@ -53,8 +53,12 @@ def _cmp(a: Tuple[int, ...], b: Tuple[int, ...]) -> int:
     return (a > b) - (a < b)
 
 
-def version_in_range(version: str, spec: str) -> bool:
-    """Spec: '==2.4.49', '<1.20.1', '>=8.5,<9.8', '>=2.4.49,<=2.4.50'."""
+def version_in_range(version: str, spec) -> bool:
+    """Spec: '==2.4.49', '<1.20.1', '>=8.5,<9.8' — ou LISTA de specs
+    (uma por branch suportada, ex.: PHP 8.1/8.2/8.3 corrigidos em
+    versões diferentes): basta cair em qualquer uma."""
+    if isinstance(spec, (list, tuple)):
+        return any(version_in_range(version, item) for item in spec)
     if not version or not spec:
         return False
     current = parse_version(version)
@@ -115,9 +119,14 @@ def match_cves(fingerprints: Iterable[Tuple[str, str, str]],
             if key in seen:
                 continue
             seen.add(key)
+            kev_note = (" [CISA KEV: exploração ativa conhecida"
+                        + (", uso em ransomware"
+                           if entry.get("kev_ransomware") else "")
+                        + " — priorize a correção]"
+                        if entry.get("kev") else "")
             findings.append(Finding(
                 "cve", entry["cve"].lower(), entry["severity"],
-                f"{entry['cve']} — {entry['title']}", where,
+                f"{entry['cve']} — {entry['title']}{kev_note}", where,
                 f"{product} {version} detectado em {where} está na faixa "
                 f"afetada ({entry.get('affected', '?')}). Verificação "
                 "segura por versão/banner, sem exploração; confirme se a "
@@ -145,9 +154,45 @@ def fingerprints_from_headers(headers: Dict[str, object],
     from .recon import fingerprint
     text = " ".join(str(headers.get(name, "")) for name in
                     ("server", "x-powered-by", "x-aspnet-version",
-                     "x-generator", "via"))
+                     "x-generator", "via", "x-jenkins", "x-grafana-version",
+                     "x-kibana-version", "x-gitlab-meta", "x-drupal-cache",
+                     "x-varnish", "x-haproxy-version"))
+    # Headers que trazem só a versão: prefixa o produto p/ o fingerprint.
+    for header, product in (("x-jenkins", "Jenkins"),
+                            ("x-grafana-version", "Grafana"),
+                            ("x-kibana-version", "Kibana")):
+        value = str(headers.get(header, "")).strip()
+        if value and not text.lower().startswith(product.lower()):
+            text += f" {product}/{value}"
     return [(product, version, where)
             for product, version in fingerprint(text) if version]
+
+
+KEV_URL = ("https://www.cisa.gov/sites/default/files/feeds/"
+           "known_exploited_vulnerabilities.json")
+
+
+def apply_kev(entries: List[dict], kev_doc: dict) -> List[dict]:
+    """Marca entradas presentes no catálogo CISA KEV (exploração ativa).
+
+    Função pura/offline: recebe o JSON do KEV já baixado. Retorna cópias
+    anotadas com kev=True (+ kev_ransomware) — o achado ganha o alerta
+    de priorização no relatório.
+    """
+    kev = {}
+    for vuln in (kev_doc or {}).get("vulnerabilities") or []:
+        cve_id = str(vuln.get("cveID", "")).upper()
+        if cve_id:
+            kev[cve_id] = str(
+                vuln.get("knownRansomwareCampaignUse", "")).lower() == "known"
+    out = []
+    for entry in entries:
+        entry = dict(entry)
+        if str(entry.get("cve", "")).upper() in kev:
+            entry["kev"] = True
+            entry["kev_ransomware"] = kev[str(entry["cve"]).upper()]
+        out.append(entry)
+    return out
 
 
 def import_nvd(feed: dict) -> List[dict]:

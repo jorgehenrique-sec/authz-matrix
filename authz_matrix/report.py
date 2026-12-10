@@ -71,11 +71,25 @@ def grade_suite(cells, findings) -> str:
 
 MODULE_NAMES = {"hunter": "Caçador de falhas novas",
                 "authz": "Autorização (BOLA/BFLA/BOPLA)",
+                "authn": "Autenticação e sessão",
+                "xss": "XSS armazenado/DOM",
+                "websocket": "WebSocket",
+                "mcp": "MCP (agentes de IA)",
                 "recon": "Reconhecimento (portas/serviços)",
                 "injection": "Injeção (XSS/SQLi/SSTI/SSRF/...)",
                 "fuzz": "Fuzzing (conteúdo e parâmetros)",
                 "cve": "CVEs conhecidas (verificação segura)",
-                "surface": "Superfície web/nuvem/API"}
+                "surface": "Superfície web/nuvem/API",
+                "advanced": "Avançado (JWT/GraphQL/XXE/OAuth/NoSQL)",
+                "crawl": "Descoberta (crawler + JS)",
+                "templates": "Templates declarativos",
+                "origin": "Origem atrás de CDN/WAF",
+                "evasion": "Evasão de WAF / virtual hosts",
+                "edge": "Borda (WAF/cache)"}
+# Ordem de apresentação das seções no relatório Markdown.
+MODULE_ORDER = ("hunter", "authn", "xss", "websocket", "mcp", "injection",
+                "advanced", "origin", "evasion", "edge", "cve",
+                "templates", "fuzz", "crawl", "recon", "surface")
 SEV_ICON = {"critica": "🟣", "alta": "🔴", "media": "🟠",
             "baixa": "🟡", "info": "⚪"}
 
@@ -93,7 +107,9 @@ def _findings_markdown(findings, recon) -> List[str]:
             banner = (r.banner or "-").replace("|", "\\|")[:90]
             lines.append(f"| {r.port} | {r.service or '-'} | {version} | {banner} |")
         lines.append("")
-    for module in ("hunter", "injection", "cve", "fuzz", "recon", "surface"):
+    ordered = list(MODULE_ORDER) + sorted(
+        {f.module for f in (findings or [])} - set(MODULE_ORDER))
+    for module in ordered:
         group = [f for f in sort_findings(findings or [])
                  if f.module == module]
         if not group:
@@ -117,6 +133,28 @@ def _ai_markdown(ai) -> List[str]:
     lines = ["## 🤖 Análise da IA embutida", "",
              f"*Fonte: {ai.get('fonte', 'base-local (offline)')}*", "",
              ai.get("resumo_executivo", ""), ""]
+    cadeias = ai.get("cadeias_de_ataque") or []
+    if cadeias:
+        lines += ["### ⛓️ Cadeias de ataque (trilhas de comprometimento)",
+                  "",
+                  "Falha isolada subestima o risco: abaixo, achados "
+                  "reais desta execução ligados em trilha — a saída de "
+                  "um passo é a entrada do próximo.", ""]
+        for chain in cadeias:
+            lines.append(
+                f"{chain.get('prioridade')}. "
+                f"{SEV_ICON.get(chain.get('severidade'), '')} "
+                f"**[{chain.get('severidade')}] {chain.get('titulo')}**")
+            lines.append("   - Trilha: " + " → ".join(
+                f"`{p.get('check')}` ({p.get('target')})"
+                for p in chain.get("passos") or []))
+            if chain.get("impacto"):
+                lines.append(f"   - Impacto final: {chain['impacto']}")
+            if chain.get("quebra"):
+                lines.append(f"   - Quebre aqui: {chain['quebra']}")
+            if chain.get("justificativa"):
+                lines.append(f"   - {chain['justificativa']}")
+        lines.append("")
     prioridades = ai.get("prioridades") or []
     if prioridades:
         lines += ["### Ordem de correção (impacto real)", ""]
@@ -368,10 +406,34 @@ def to_html(config: Config, cells: List[Cell],
             f'<button class="filter" data-filter="{s}">'
             f'{sev_label[s]} ({sev_counts[s]})</button>'
             for s in ("critica", "alta", "media", "baixa", "info"))
+        chain_cards = []
+        for chain in (ai.get("cadeias_de_ataque") or []):
+            sev = chain.get("severidade", "info")
+            trilha = " → ".join(
+                f"<code>{esc(str(p.get('check', '')))}</code>"
+                for p in chain.get("passos") or [])
+            chain_cards.append(
+                f'<article class="finding" data-severity="{esc(sev)}">'
+                f'<header><span class="badge" style="background:'
+                f'{sev_color.get(sev, "#8b949e")}">'
+                f'{sev_label.get(sev, sev)}</span> <strong>'
+                f'⛓️ {esc(str(chain.get("titulo", "")))}</strong></header>'
+                f'<p>{trilha}</p>'
+                + (f'<p><strong>Impacto final:</strong> '
+                   f'{esc(str(chain["impacto"]))}</p>'
+                   if chain.get("impacto") else "")
+                + (f'<p><strong>Quebre aqui:</strong> '
+                   f'{esc(str(chain["quebra"]))}</p>'
+                   if chain.get("quebra") else "")
+                + "</article>")
+        chains_html = (
+            "<h2>⛓️ Cadeias de ataque</h2>" + "".join(chain_cards)
+            if chain_cards else "")
         ai_html = f"""
 <section class="card"><h2>🤖 Análise da IA embutida</h2>
 <p class="refs">Fonte: {esc(str(ai.get('fonte', 'base-local (offline)')))}</p>
 <p>{esc(str(ai.get('resumo_executivo', '')))}</p></section>
+{chains_html}
 <h2>Achados da suíte — ordem de correção</h2>
 <div class="filters"><button class="filter active" data-filter="todas">Todas</button>{filters}</div>
 {''.join(cards) if cards else '<p>Nenhum achado. 🎉</p>'}"""

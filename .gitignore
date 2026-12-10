@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 relatorio.*
 baseline.json
+build/
+*.egg-info/
+relatorio.md
+relatorio.html
+relatorio.sarif
+relatorio.json

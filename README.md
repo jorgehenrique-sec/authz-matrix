@@ -2,23 +2,27 @@
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![Dependências](https://img.shields.io/badge/dependências-zero-success)
-![Testes](https://img.shields.io/badge/testes-120%20passando-success)
+![Testes](https://img.shields.io/badge/testes-198%20passando-success)
 ![Licença](https://img.shields.io/badge/licença-MIT-green)
 ![OWASP](https://img.shields.io/badge/OWASP-API%20%2B%20Web%20Top%2010-orange)
 ![IA](https://img.shields.io/badge/IA-embutida%20(offline)-purple)
 
 **A suíte de pentest autorizado em português que explica o que achou.**
-Um comando roda autorização de API, recon estilo nmap, injeção, fuzzing,
-**caçador de falhas novas**, CVEs conhecidas e superfície web/nuvem — e a
-**IA embutida** prioriza por impacto real, explica cada achado em linguagem
-simples e sugere a correção com exemplo de código. Sem dependências, sem
-conta, sem enviar seus dados para ninguém.
+Um comando roda **crawler + endpoints JS**, autorização de API,
+**autenticação/sessão**, **XSS armazenado/DOM**, **WebSocket**, **MCP (agentes de IA)**, recon
+estilo nmap, injeção, fuzzing, **caçador de falhas novas**, checks
+avançados (JWT/GraphQL/XXE/OAuth/NoSQL), **templates declarativos**,
+**origem atrás de CDN/WAF**, CVEs conhecidas e superfície web/nuvem — e a
+**IA embutida** prioriza por impacto real, **encadeia os achados em
+trilhas de comprometimento**, explica cada um em linguagem simples e
+sugere a correção com exemplo de código. Sem dependências, sem conta,
+sem enviar seus dados para ninguém.
 
 ![Demonstração](docs/demo.svg)
 
 ```bash
 authz-matrix scan https://api.exemplo.com --authorized --scope escopo.json
-# → dashboard no terminal + relatorio.md + relatorio.html (dashboard)
+# → dashboard + relatorio.md + relatorio.html + relatorio.sarif
 ```
 
 > A pergunta que ela responde: *"o que um atacante consegue fazer no meu
@@ -30,6 +34,7 @@ authz-matrix scan https://api.exemplo.com --authorized --scope escopo.json
 |---|---|---|
 | Saída | Lista crua de alertas | **Nota A–F + ordem de correção por impacto**, explicação e código de correção por achado |
 | Falha nova | Só assinaturas conhecidas | **Caçador de falhas novas**: fuzzing inteligente com corpus evolutivo, diferencial entre papéis e hipóteses de lógica de negócio |
+| Risco real | Cada alerta isolado | **⛓️ Cadeias de ataque**: achados ligados em trilha (XSS + cookie fraco = roubo de sessão), com o elo mais barato para quebrar |
 | IA | Nenhuma, ou nuvem paga | **Embutida e offline** (base local); LLM opcional com a **sua** chave |
 | Uso | Flags e config complexos | **Um comando** (`scan`), **wizard guiado** (`wizard`) ou config completa |
 | Segurança de uso | `--force` e boa sorte | **Escopo declarado** com recusa fora de escopo, tetos duros, modo seguro padrão e **log de auditoria** |
@@ -45,6 +50,10 @@ authz-matrix scan https://api.exemplo.com --authorized --scope escopo.json
   `AUTHZ_MATRIX_AI_ENDPOINT`/`AUTHZ_MATRIX_AI_MODEL`). Só metadados
   redigidos são enviados; evidência nunca sai da máquina. Sem chave ou
   com erro, cai para o modo offline e avisa no relatório.
+- **Cadeias de ataque** — regras auditáveis ligam achados reais desta
+  execução (nunca elo inventado): severidade combinada, impacto final e
+  o elo mais barato de corrigir. Atacante pensa em cadeia; a ferramenta
+  também.
 - `--no-ai` desliga a camada inteira.
 
 ## 🕵️ Caçador de falhas novas (`hunter`)
@@ -68,11 +77,21 @@ Não procura falha conhecida — procura **comportamento inesperado**:
 | Módulo | O que faz |
 |---|---|
 | **authz** | Matriz multi-identidade (dono/outra conta/admin/anônimo) × endpoints: **BOLA**, **BFLA** e **BOPLA** (OWASP API Top 10), detector de enforcement, normalização de conteúdo volátil, matchers e replay |
+| **authn** | **Autenticação/sessão** (WSTG-ATHN/SESS): cookie de sessão fraco, entropia/sequência de ID, **session fixation**, **enumeração de usuário** (login/reset, 2 tentativas — sem brute force), **MFA ausente** em fluxo sensível, login sem HTTPS |
+| **xss** | **XSS armazenado** (marcador inerte em alvo declarado + releitura) e **XSS DOM** (análise fonte→sink do JS, `postMessage` sem checagem de origem) |
+| **websocket** | Cliente WS próprio (RFC 6455): handshake sem autenticação, **CSWSH** (Origin estrangeiro aceito), sem TLS, eco/erro com stack |
+| **mcp** | **Agentes de IA (Model Context Protocol)**, somente leitura — nunca chama `tools/call`: servidor **sem autenticação**, **Origin** estrangeiro aceito (DNS rebinding), **tool poisoning** em descrição/schema, segredo em metadados, ferramenta destrutiva/de execução, nome duplicado (shadowing), schema permissivo e HTTP sem TLS (OWASP MCP Top 10) |
 | **recon** | Port scan TCP próprio (princípio do `nmap -sT`), banner, fingerprint de versão, exposição arriscada (Docker, Redis, SMB, RDP). `--use-nmap` opcional |
 | **injection** | **XSS** refletido, **SQLi** (erro/booleano/tempo), **SSTI**, **path traversal**, **open redirect**, **SSRF** (allowlist do operador), **command injection**, **CRLF** |
-| **fuzz** | Descoberta de conteúdo (`.git`, `.env`, backups, actuator...) anti catch-all/SPA + parâmetros ocultos |
+| **advanced** | **JWT** com segredo fraco (quebra offline), **GraphQL** (introspection/batching/sugestões), **XXE**, **prototype pollution**, **desserialização** (detecção passiva), **OAuth/OIDC** mal configurado + `redirect_uri` aberto, **host-header**, **NoSQL injection** |
+| **fuzz** | Descoberta de conteúdo (`.git`, `.env`, backups, actuator...) anti catch-all/SPA + parâmetros ocultos, **paralela** (`--workers`) sob teto de req/s |
 | **hunter** | Caçador de falhas novas (acima) |
-| **cve** | Base local com 226 CVEs curadas (Log4Shell, regreSSHion, EternalBlue...) e **verificação segura** — nunca dispara exploit |
+| **cve** | Base local com **299 CVEs** curadas (Log4Shell, regreSSHion, EternalBlue, Grafana, GitLab...) e **verificação segura** — nunca dispara exploit. Faixas por branch + marcação **CISA KEV** (`update-cve-db`) |
+| **crawl** | Spider same-origin (links, formulários GET, robots/sitemap) + **extração de endpoints de JS** (fetch/axios/WebSocket), segredo em bundle e source map público; endpoints com parâmetros alimentam injection/hunter |
+| **templates** | Checks declarativos JSON estilo Nuclei (12 embutidos, `--templates arquivo|dir`, `--template-tags`): matchers de conteúdo, somente GET/HEAD, sem header de credencial |
+| **origin** | **IP de origem atrás de CDN/WAF** (subdomínios candidatos, MX/SPF, SANs, faixas Cloudflare/Fastly/CloudFront, wildcard, score), **subdomain takeover** e inventário DNS — passivo, sem conectar no candidato |
+| **evasion** | **Evasão controlada de WAF** (variações de encoding/case/comentário SQL/HPP/unicode de prova) + **virtual host discovery** |
+| **edge** | Fingerprint de **WAF/CDN** (preflight + sonda), **backoff adaptativo** em 429/503/Retry-After e **cache poisoning** com prova segura (cache-buster único + confirmação limpa) |
 | **surface** | Headers, cookies, CORS, JWT fraco, exposição, banner/stack trace, métodos, TLS, metadados de nuvem |
 
 Técnicas consagradas (Burp Autorize/AuthMatrix, ZAP, Nuclei, ffuf, nmap,
@@ -86,6 +105,10 @@ cd authz-matrix
 pip install .          # comando authz-matrix no PATH
 # ou sem instalar:
 python3 -m authz_matrix --help
+# ou Docker:
+docker build -t authz-matrix . && docker run --rm authz-matrix --help
+# completions de shell (bash/zsh/fish):
+authz-matrix completion bash >> ~/.bashrc
 ```
 
 ## Uso
@@ -95,13 +118,16 @@ python3 -m authz_matrix --help
 ```bash
 authz-matrix scan https://api.exemplo.com --authorized
 authz-matrix scan "https://app.exemplo/busca?q=teste" --authorized --fast
+authz-matrix scan https://app.exemplo --authorized --crawl-depth 3 --template-tags exposicao,api
 authz-matrix scan https://api.exemplo.com --authorized --ai   # resumo via seu LLM
 ```
 
 Roda todos os módulos com defaults inteligentes, mostra o dashboard
 (cores, nota, severidades, top correções, resumo da IA) e grava
 `relatorio.md` + `relatorio.html` (dashboard com gráficos, filtros por
-severidade, tema escuro e versão imprimível).
+severidade, tema escuro e versão imprimível) + `relatorio.sarif`
+(SARIF 2.1.0 para o GitHub Code Scanning — exemplo de Action em
+[`examples/github-action-scan.yml`](examples/github-action-scan.yml)).
 
 ### Wizard guiado (zero arquivo)
 
@@ -161,7 +187,8 @@ Corrija primeiro (top 8)
 ### Configuração completa / CI
 
 A config JSON define identidades/endpoints da matriz e as seções da suíte
-(`recon`, `injection`, `fuzz`, `hunter` com `targets`/`logic`, `cve`).
+(`recon`, `injection`, `advanced`, `fuzz`, `hunter` com
+`targets`/`logic`, `cve`).
 Credenciais só em variáveis de ambiente. Veja
 [`examples/config-suite.exemplo.json`](examples/config-suite.exemplo.json).
 Gera config de OpenAPI 3: `--from-openapi spec.json --owner-id 1001`.
@@ -201,16 +228,23 @@ crime e é responsabilidade exclusiva do operador.
 - Sem brute force, DoS, exploração destrutiva, persistência ou shell
   reverso. Payloads são de **prova**.
 - CVE é "versão afetada detectada" (backport pode já ter corrigido).
-- XSS refletido; armazenado/DOM e fluxos complexos pedem teste manual.
+- XSS armazenado só em alvo declarado na config (gravar é efeito
+  colateral); DOM é análise estática fonte→sink — sem browser headless,
+  execução pede confirmação manual.
 - O caçador gera **candidatos** triados por replay — causa raiz de
   anomalia pede confirmação humana.
+- Crawler sem browser headless: SPA que só monta rota executando JS
+  pode esconder endpoints (o JS crawl cobre fetch/axios/strings).
+- Request smuggling/desync e HTTP/2 não são testados: detecção ativa
+  arrisca envenenar conexão de terceiros; fica para teste manual
+  dedicado (Burp HTTP Request Smuggler) em janela combinada.
 - A IA offline explica e prioriza; não substitui o julgamento do
   pentester. O LLM opcional pode errar — o relatório diz a fonte.
 
 ## Testes
 
 ```bash
-python3 -m unittest discover -s tests   # 120 testes
+python3 -m unittest discover -s tests   # 198 testes
 ```
 
 Unitários por módulo + integração real contra a demo, incluindo falso
@@ -218,6 +252,12 @@ positivo (enforcement HTTP 200, encoding correto, catch-all de SPA,
 controle seguro do caçador), falso negativo (conteúdo volátil, campo
 sensível aninhado), IA com LLM mockado e fallback, wizard scriptado e
 recusa de escopo auditada.
+
+English summary: [README.en.md](README.en.md) · Histórico:
+[CHANGELOG.md](CHANGELOG.md) · Guia rápido:
+[docs/GUIA-RAPIDO.md](docs/GUIA-RAPIDO.md) · Arquitetura:
+[docs/ARQUITETURA.md](docs/ARQUITETURA.md) · Método:
+[docs/METODOLOGIA.md](docs/METODOLOGIA.md)
 
 ## Autor
 

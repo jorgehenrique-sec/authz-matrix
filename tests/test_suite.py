@@ -265,6 +265,8 @@ class SuiteIntegrationTest(unittest.TestCase):
         os.environ["OWNER_TOKEN"] = "Bearer " + "token" + "-dono"
         os.environ["OTHER_TOKEN"] = "Bearer " + "token" + "-outra"
         os.environ["ADMIN_TOKEN"] = "Bearer " + "token" + "-admin"
+        os.environ["AUTHN_USER"] = "dono"
+        os.environ["AUTHN_PASS"] = "demo123"
 
     @classmethod
     def tearDownClass(cls):
@@ -301,6 +303,9 @@ class SuiteIntegrationTest(unittest.TestCase):
                              "path-traversal", "open-redirect", "ssrf",
                              "command-injection", "crlf",
                              "conteudo-descoberto", "parametro-oculto",
+                             "xss-armazenado", "xss-dom",
+                             "sessao-fixacao", "enumeracao-usuario",
+                             "websocket-origem-nao-validada",
                              "cve-2021-41773"):
                 self.assertIn(expected, checks)
             self.assertTrue(any(r["state"] == "open" and
@@ -311,7 +316,9 @@ class SuiteIntegrationTest(unittest.TestCase):
             self.assertIn(doc["grade"], ("D", "F"))
             md = Path(md_out).read_text(encoding="utf-8")
             for section in ("Reconhecimento", "Injeção", "CVEs conhecidas",
-                            "Fuzzing", "Matriz completa"):
+                            "Fuzzing", "Matriz completa",
+                            "Cadeias de ataque", "Autenticação e sessão",
+                            "WebSocket"):
                 self.assertIn(section, md)
             self.assertIn("Achados da suíte",
                           Path(html_out).read_text(encoding="utf-8"))

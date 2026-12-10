@@ -171,7 +171,10 @@ def render_dashboard(base_url: str, grade: str, priorities: List[dict],
 
 MODE_MODULES = {
     "rapido": ["surface", "cve"],
-    "completo": ["surface", "recon", "injection", "fuzz", "hunter", "cve"],
+    "completo": ["crawl", "authn", "xss", "websocket", "mcp", "surface",
+                 "recon", "injection", "advanced",
+                 "fuzz", "hunter", "templates", "edge", "origin",
+                 "evasion", "cve"],
     "autorizacao": ["authz", "surface"],
 }
 

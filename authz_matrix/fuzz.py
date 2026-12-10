@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import secrets
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
@@ -28,6 +29,17 @@ Fetch = Callable[[str, str, Optional[Dict[str, str]]], Response]
 WORDLIST_PATH = Path(__file__).parent / "data" / "wordlist.txt"
 MAX_PATHS = 600
 MAX_PARAM_CANDIDATES = 80
+MAX_WORKERS = 20
+
+
+def _parallel(items, fn, workers):
+    """Mapa paralelo com teto; ordem preservada. O rate-limit global
+    (CLI) continua valendo — paralelismo não fura o teto de req/s."""
+    workers = max(1, min(int(workers or 1), MAX_WORKERS))
+    if workers == 1 or len(items) <= 1:
+        return [fn(item) for item in items]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(fn, items))
 
 # Severidade por tipo de caminho descoberto.
 _CRITICAL_HINTS = (".env", ".git", "backup", ".sql", "id_rsa", "credentials",
@@ -72,15 +84,17 @@ def _severity_for(path: str) -> str:
 
 
 def discover_content(base_url: str, fetch: Fetch,
-                     wordlist: Optional[List[str]] = None) -> List[Finding]:
+                     wordlist: Optional[List[str]] = None,
+                     workers: int = 1) -> List[Finding]:
     base = base_url.rstrip("/")
     words = (wordlist if wordlist is not None else load_wordlist())[:MAX_PATHS]
     # Linha de base catch-all: caminho que certamente não existe.
     probe = f"/amx-nao-existe-{secrets.token_hex(6)}"
     baseline = fetch(base + probe, "GET", None)
     findings: List[Finding] = []
-    for word in words:
-        resp = fetch(f"{base}/{word}", "GET", None)
+    responses = _parallel(
+        words, lambda w: fetch(f"{base}/{w}", "GET", None), workers)
+    for word, resp in zip(words, responses):
         if resp.status is None or resp.status in (404, 410):
             continue
         # Catch-all/SPA: mesmo status e corpo ~igual ao inexistente.
@@ -111,7 +125,8 @@ def discover_content(base_url: str, fetch: Fetch,
 
 def fuzz_parameters(base_url: str, path: str, fetch: Fetch,
                     base_params: Optional[Dict[str, str]] = None,
-                    candidates: Optional[List[str]] = None) -> List[Finding]:
+                    candidates: Optional[List[str]] = None,
+                    workers: int = 1) -> List[Finding]:
     import urllib.parse
     base = base_url.rstrip("/")
     params = dict(base_params or {})
@@ -123,10 +138,10 @@ def fuzz_parameters(base_url: str, path: str, fetch: Fetch,
 
     baseline = request({})
     findings: List[Finding] = []
-    for name in (candidates or PARAM_CANDIDATES)[:MAX_PARAM_CANDIDATES]:
-        if name in params:
-            continue
-        resp = request({name: marker})
+    names = [n for n in (candidates or PARAM_CANDIDATES)[:MAX_PARAM_CANDIDATES]
+             if n not in params]
+    responses = _parallel(names, lambda n: request({n: marker}), workers)
+    for name, resp in zip(names, responses):
         body = resp.body or ""
         reflected = marker in body and marker not in (baseline.body or "")
         changed = (resp.status != baseline.status

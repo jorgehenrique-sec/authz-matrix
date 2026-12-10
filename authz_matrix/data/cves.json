@@ -2038,6 +2038,730 @@
    "remediation": "Atualize o Tomcat.",
    "severity": "media",
    "title": "Apache Tomcat — vazamento de informação"
+  },
+  {
+   "affected": "<2.4.56",
+   "check": "versao",
+   "cve": "CVE-2023-25690",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.56+.",
+   "severity": "alta",
+   "title": "Apache httpd — HTTP request smuggling (mod_proxy)"
+  },
+  {
+   "affected": "<2.4.52",
+   "check": "versao",
+   "cve": "CVE-2021-44790",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.52+.",
+   "severity": "media",
+   "title": "Apache httpd — DoS via mod_lua"
+  },
+  {
+   "affected": "<2.4.52",
+   "check": "versao",
+   "cve": "CVE-2022-22720",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.52+.",
+   "severity": "media",
+   "title": "Apache httpd — request smuggling (discard de body)"
+  },
+  {
+   "affected": "<=2.4.59",
+   "check": "versao",
+   "cve": "CVE-2024-40898",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.60+.",
+   "severity": "alta",
+   "title": "Apache httpd (Windows) — SSRF via mod_rewrite"
+  },
+  {
+   "affected": "<2.4.58",
+   "check": "versao",
+   "cve": "CVE-2023-45802",
+   "product": "apache-httpd",
+   "remediation": "Atualize para 2.4.58+.",
+   "severity": "media",
+   "title": "Apache httpd — HTTP/2 DoS (stream reset)"
+  },
+  {
+   "affected": ">=1.3.9,<=1.4.0",
+   "check": "versao",
+   "cve": "CVE-2013-2028",
+   "product": "nginx",
+   "remediation": "Atualize o nginx.",
+   "severity": "alta",
+   "title": "nginx — stack buffer overflow (chunked)"
+  },
+  {
+   "affected": ">=0.5.6,<=1.13.2",
+   "check": "versao",
+   "cve": "CVE-2017-7529",
+   "product": "nginx",
+   "remediation": "Atualize para 1.13.3+/1.12.1+.",
+   "severity": "media",
+   "title": "nginx — vazamento de memória via range filter"
+  },
+  {
+   "affected": "<1.17.3",
+   "check": "versao",
+   "cve": "CVE-2019-9511",
+   "product": "nginx",
+   "remediation": "Atualize para 1.17.3+/1.16.1+.",
+   "severity": "media",
+   "title": "nginx — HTTP/2 DoS (data dribble)"
+  },
+  {
+   "affected": ">=1.5.13,<1.27.1",
+   "check": "versao",
+   "cve": "CVE-2024-7347",
+   "product": "nginx",
+   "remediation": "Atualize para 1.27.1+/1.26.2+.",
+   "severity": "media",
+   "title": "nginx — ngx_http_mp4_module DoS/crash"
+  },
+  {
+   "affected": [
+    ">=8.0.0,<8.0.25",
+    ">=8.1.0,<8.1.12"
+   ],
+   "check": "versao",
+   "cve": "CVE-2022-31628",
+   "product": "php",
+   "remediation": "Atualize o PHP.",
+   "severity": "alta",
+   "title": "PHP — buffer overflow em phar"
+  },
+  {
+   "affected": [
+    ">=8.0.0,<8.0.30",
+    ">=8.1.0,<8.1.22",
+    ">=8.2.0,<8.2.9"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-3823",
+   "product": "php",
+   "remediation": "Atualize o PHP.",
+   "severity": "alta",
+   "title": "PHP — buffer overflow em phar (assinatura)"
+  },
+  {
+   "affected": [
+    ">=8.1.0,<8.1.28",
+    ">=8.2.0,<8.2.18",
+    ">=8.3.0,<8.3.5"
+   ],
+   "check": "versao",
+   "cve": "CVE-2024-2756",
+   "product": "php",
+   "remediation": "Atualize o PHP.",
+   "severity": "media",
+   "title": "PHP — bypass de open_basedir via cookie"
+  },
+  {
+   "affected": [
+    ">=1.0.2,<1.0.2zg",
+    ">=1.1.1,<1.1.1t",
+    ">=3.0.0,<3.0.8"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-0286",
+   "product": "openssl",
+   "remediation": "Atualize o OpenSSL.",
+   "severity": "alta",
+   "title": "OpenSSL — type confusion em CRL"
+  },
+  {
+   "affected": ">=1.1.1,<1.1.1i",
+   "check": "versao",
+   "cve": "CVE-2020-1971",
+   "product": "openssl",
+   "remediation": "Atualize para 1.1.1i+.",
+   "severity": "media",
+   "title": "OpenSSL — DoS em general_name_cmp"
+  },
+  {
+   "affected": ">=1.0.1,<1.0.2h",
+   "check": "versao",
+   "cve": "CVE-2016-2107",
+   "product": "openssl",
+   "remediation": "Atualize o OpenSSL.",
+   "severity": "media",
+   "title": "OpenSSL — padding oracle AES-NI CBC"
+  },
+  {
+   "affected": "<=8.3",
+   "check": "versao",
+   "cve": "CVE-2020-15778",
+   "product": "openssh",
+   "remediation": "Atualize para 8.4+.",
+   "severity": "media",
+   "title": "OpenSSH — command injection via scp"
+  },
+  {
+   "affected": "<7.8",
+   "check": "versao",
+   "cve": "CVE-2018-15919",
+   "product": "openssh",
+   "remediation": "Atualize o OpenSSH.",
+   "severity": "media",
+   "title": "OpenSSH — enumeração de usuário (auth grace)"
+  },
+  {
+   "affected": "<9.6",
+   "check": "versao",
+   "cve": "CVE-2023-48795",
+   "product": "openssh",
+   "remediation": "Atualize para 9.6+.",
+   "severity": "media",
+   "title": "OpenSSH — Terrapin (prefix truncation SSH)"
+  },
+  {
+   "affected": "<1.3.5",
+   "check": "versao",
+   "cve": "CVE-2015-3306",
+   "product": "proftpd",
+   "remediation": "Atualize para 1.3.5+.",
+   "severity": "critica",
+   "title": "ProFTPD mod_copy — cópia arbitrária de arquivo"
+  },
+  {
+   "affected": "<1.3.6",
+   "check": "versao",
+   "cve": "CVE-2019-12815",
+   "product": "proftpd",
+   "remediation": "Atualize para 1.3.6+.",
+   "severity": "alta",
+   "title": "ProFTPD mod_copy — cópia arbitrária (regressão)"
+  },
+  {
+   "affected": ">=4.87,<=4.91",
+   "check": "versao",
+   "cve": "CVE-2019-10149",
+   "product": "exim",
+   "remediation": "Atualize para 4.92+.",
+   "severity": "critica",
+   "title": "Exim — RCE (Return of the WIZard)"
+  },
+  {
+   "affected": "<4.94.2",
+   "check": "versao",
+   "cve": "CVE-2020-28018",
+   "product": "exim",
+   "remediation": "Atualize para 4.94.2+.",
+   "severity": "alta",
+   "title": "Exim — use-after-free (21Nails)"
+  },
+  {
+   "affected": "<=5.5.22",
+   "check": "versao",
+   "cve": "CVE-2012-2122",
+   "product": "mysql",
+   "remediation": "Atualize o banco.",
+   "severity": "critica",
+   "title": "MySQL/MariaDB — bypass de autenticação"
+  },
+  {
+   "affected": "<=5.5.22",
+   "check": "versao",
+   "cve": "CVE-2012-2122",
+   "product": "mariadb",
+   "remediation": "Atualize o banco.",
+   "severity": "critica",
+   "title": "MariaDB — bypass de autenticação"
+  },
+  {
+   "affected": [
+    ">=12.0,<12.20",
+    ">=13.0,<13.16",
+    ">=14.0,<14.13",
+    ">=15.0,<15.8",
+    ">=16.0,<16.4"
+   ],
+   "check": "versao",
+   "cve": "CVE-2024-7348",
+   "product": "postgresql",
+   "remediation": "Atualize o PostgreSQL.",
+   "severity": "media",
+   "title": "PostgreSQL — race em pg_dump (TOCTOU)"
+  },
+  {
+   "affected": [
+    ">=11.0,<11.21",
+    ">=12.0,<12.16",
+    ">=13.0,<13.12",
+    ">=14.0,<14.9",
+    ">=15.0,<15.4"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-39417",
+   "product": "postgresql",
+   "remediation": "Atualize o PostgreSQL.",
+   "severity": "alta",
+   "title": "PostgreSQL — SQL injection via extension script"
+  },
+  {
+   "affected": "<6.0.16",
+   "check": "versao",
+   "cve": "CVE-2022-0543",
+   "product": "redis",
+   "remediation": "Atualize o Redis.",
+   "severity": "critica",
+   "title": "Redis (Debian) — sandbox escape Lua/RCE"
+  },
+  {
+   "affected": ">=7.0.0,<7.0.13",
+   "check": "versao",
+   "cve": "CVE-2023-41056",
+   "product": "redis",
+   "remediation": "Atualize para 7.0.13+/7.2.2+.",
+   "severity": "media",
+   "title": "Redis — buffer overflow em comando"
+  },
+  {
+   "affected": ">=8.0.0,<8.3.1",
+   "check": "versao",
+   "cve": "CVE-2021-43798",
+   "product": "grafana",
+   "remediation": "Atualize para 8.3.1+.",
+   "severity": "critica",
+   "title": "Grafana — path traversal/leitura de arquivo"
+  },
+  {
+   "affected": ">=8.0.0,<9.2.1",
+   "check": "versao",
+   "cve": "CVE-2022-39328",
+   "product": "grafana",
+   "remediation": "Atualize para 9.2.1+.",
+   "severity": "alta",
+   "title": "Grafana — race condition de autenticação"
+  },
+  {
+   "affected": ">=9.0.0,<10.0.1",
+   "check": "versao",
+   "cve": "CVE-2023-3128",
+   "product": "grafana",
+   "remediation": "Atualize o Grafana.",
+   "severity": "alta",
+   "title": "Grafana — Azure AD bypass de autenticação"
+  },
+  {
+   "affected": "<6.6.1",
+   "check": "versao",
+   "cve": "CVE-2019-7609",
+   "product": "kibana",
+   "remediation": "Atualize para 6.6.1+.",
+   "severity": "critica",
+   "title": "Kibana — prototype pollution/RCE (Timelion)"
+  },
+  {
+   "affected": ">=7.10.0,<7.13.4",
+   "check": "versao",
+   "cve": "CVE-2021-22145",
+   "product": "elasticsearch",
+   "remediation": "Atualize o Elasticsearch.",
+   "severity": "media",
+   "title": "Elasticsearch — vazamento de memória via query"
+  },
+  {
+   "affected": "<1.4.3",
+   "check": "versao",
+   "cve": "CVE-2015-1427",
+   "product": "elasticsearch",
+   "remediation": "Atualize o Elasticsearch.",
+   "severity": "critica",
+   "title": "Elasticsearch — RCE via Groovy sandbox escape"
+  },
+  {
+   "affected": "<=2.441",
+   "check": "versao",
+   "cve": "CVE-2024-23897",
+   "product": "jenkins",
+   "remediation": "Atualize para 2.442+/LTS 2.426.3+.",
+   "severity": "critica",
+   "title": "Jenkins — leitura arbitrária de arquivo (CLI)"
+  },
+  {
+   "affected": "<=2.402",
+   "check": "versao",
+   "cve": "CVE-2023-27898",
+   "product": "jenkins",
+   "remediation": "Atualize o Jenkins.",
+   "severity": "alta",
+   "title": "Jenkins — XSS armazenado"
+  },
+  {
+   "affected": [
+    ">=11.9.0,<13.8.8",
+    ">=13.9.0,<13.9.6",
+    ">=13.10.0,<13.10.3"
+   ],
+   "check": "versao",
+   "cve": "CVE-2021-22205",
+   "product": "gitlab",
+   "remediation": "Atualize o GitLab.",
+   "severity": "critica",
+   "title": "GitLab — RCE via upload de imagem (ExifTool)"
+  },
+  {
+   "affected": [
+    ">=16.1.0,<16.1.6",
+    ">=16.2.0,<16.2.9",
+    ">=16.3.0,<16.3.7",
+    ">=16.4.0,<16.4.5",
+    ">=16.5.0,<16.5.6",
+    ">=16.6.0,<16.6.4",
+    ">=16.7.0,<16.7.2"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-7028",
+   "product": "gitlab",
+   "remediation": "Atualize o GitLab.",
+   "severity": "critica",
+   "title": "GitLab — account takeover via password reset"
+  },
+  {
+   "affected": ">=8.0.0,<17.5.1",
+   "check": "versao",
+   "cve": "CVE-2024-10914",
+   "product": "gitlab",
+   "remediation": "Atualize o GitLab.",
+   "severity": "critica",
+   "title": "GitLab — bypass de autenticação (SAML)"
+  },
+  {
+   "affected": ">=3.7.0,<5.8.3",
+   "check": "versao",
+   "cve": "CVE-2022-21661",
+   "product": "wordpress",
+   "remediation": "Atualize para 5.8.3+.",
+   "severity": "media",
+   "title": "WordPress — SQL injection em WP_Query"
+  },
+  {
+   "affected": "<=6.2.0",
+   "check": "versao",
+   "cve": "CVE-2023-2745",
+   "product": "wordpress",
+   "remediation": "Atualize para 6.2.1+.",
+   "severity": "media",
+   "title": "WordPress — directory traversal em tradução"
+  },
+  {
+   "affected": "<5.4.2",
+   "check": "versao",
+   "cve": "CVE-2020-35489",
+   "product": "wordpress",
+   "remediation": "Atualize o WordPress.",
+   "severity": "alta",
+   "title": "WordPress — upload arbitrário via media"
+  },
+  {
+   "affected": [
+    ">=7.0.0,<7.58",
+    ">=8.0.0,<8.3.9",
+    ">=8.4.0,<8.4.6",
+    ">=8.5.0,<8.5.1"
+   ],
+   "check": "versao",
+   "cve": "CVE-2018-7600",
+   "product": "drupal",
+   "remediation": "Atualize o Drupal.",
+   "severity": "critica",
+   "title": "Drupalgeddon2 — RCE via Form API"
+  },
+  {
+   "affected": [
+    ">=8.5.0,<8.5.11",
+    ">=8.6.0,<8.6.10"
+   ],
+   "check": "versao",
+   "cve": "CVE-2019-6340",
+   "product": "drupal",
+   "remediation": "Atualize o Drupal.",
+   "severity": "critica",
+   "title": "Drupal — RCE via REST/JSON:API"
+  },
+  {
+   "affected": ">=1.5.0,<=3.4.5",
+   "check": "versao",
+   "cve": "CVE-2015-8562",
+   "product": "joomla",
+   "remediation": "Atualize para 3.4.6+.",
+   "severity": "critica",
+   "title": "Joomla — RCE via desserialização de sessão"
+  },
+  {
+   "affected": ">=4.0.0,<4.2.8",
+   "check": "versao",
+   "cve": "CVE-2023-23752",
+   "product": "joomla",
+   "remediation": "Atualize para 4.2.8+.",
+   "severity": "media",
+   "title": "Joomla — exposição de informação via API"
+  },
+  {
+   "affected": [
+    ">=9.4.0,<9.4.38",
+    ">=10.0.0,<10.0.1",
+    ">=11.0.0,<11.0.1"
+   ],
+   "check": "versao",
+   "cve": "CVE-2021-28164",
+   "product": "jetty",
+   "remediation": "Atualize o Jetty.",
+   "severity": "media",
+   "title": "Jetty — vazamento via path ambíguo"
+  },
+  {
+   "affected": "<9.4.43",
+   "check": "versao",
+   "cve": "CVE-2021-34429",
+   "product": "jetty",
+   "remediation": "Atualize para 9.4.43+.",
+   "severity": "media",
+   "title": "Jetty — DoS via HTTP/2"
+  },
+  {
+   "affected": "<3.0.3",
+   "check": "versao",
+   "cve": "CVE-2024-34069",
+   "product": "werkzeug",
+   "remediation": "Atualize para 3.0.3+ e desligue o debugger.",
+   "severity": "alta",
+   "title": "Werkzeug — RCE via debugger"
+  },
+  {
+   "affected": "<3.0.1",
+   "check": "versao",
+   "cve": "CVE-2023-46136",
+   "product": "werkzeug",
+   "remediation": "Atualize para 3.0.1+.",
+   "severity": "media",
+   "title": "Werkzeug — DoS via multipart"
+  },
+  {
+   "affected": "<22.0.0",
+   "check": "versao",
+   "cve": "CVE-2024-1135",
+   "product": "gunicorn",
+   "remediation": "Atualize para 22.0.0+.",
+   "severity": "alta",
+   "title": "Gunicorn — HTTP request smuggling"
+  },
+  {
+   "affected": "<22.0.0",
+   "check": "versao",
+   "cve": "CVE-2024-6827",
+   "product": "gunicorn",
+   "remediation": "Atualize para 22.0.0+.",
+   "severity": "media",
+   "title": "Gunicorn — request smuggling (Transfer-Encoding)"
+  },
+  {
+   "affected": [
+    ">=3.8.0,<3.8.17",
+    ">=3.9.0,<3.9.17",
+    ">=3.10.0,<3.10.12",
+    ">=3.11.0,<3.11.4"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-24329",
+   "product": "python",
+   "remediation": "Atualize o Python.",
+   "severity": "media",
+   "title": "Python — bypass de blocklist em urllib.parse"
+  },
+  {
+   "affected": [
+    ">=3.11.0,<3.11.9",
+    ">=3.12.0,<3.12.4"
+   ],
+   "check": "versao",
+   "cve": "CVE-2024-4032",
+   "product": "python",
+   "remediation": "Atualize o Python.",
+   "severity": "media",
+   "title": "Python ipaddress — is_private incorreto (SSRF)"
+  },
+  {
+   "affected": [
+    ">=14.0.0,<14.19.3",
+    ">=16.0.0,<16.15.1",
+    ">=18.0.0,<18.1.1"
+   ],
+   "check": "versao",
+   "cve": "CVE-2022-32223",
+   "product": "node",
+   "remediation": "Atualize o Node.",
+   "severity": "alta",
+   "title": "Node.js — HTTP request smuggling"
+  },
+  {
+   "affected": [
+    ">=16.0.0,<16.20.1",
+    ">=18.0.0,<18.16.1",
+    ">=20.0.0,<20.3.1"
+   ],
+   "check": "versao",
+   "cve": "CVE-2023-30589",
+   "product": "node",
+   "remediation": "Atualize o Node.",
+   "severity": "alta",
+   "title": "Node.js — bypass de permission model"
+  },
+  {
+   "affected": ">=2.0.0,<2.4.4",
+   "check": "versao",
+   "cve": "CVE-2021-40346",
+   "product": "haproxy",
+   "remediation": "Atualize o HAProxy.",
+   "severity": "alta",
+   "title": "HAProxy — integer overflow HTTP/2"
+  },
+  {
+   "affected": ">=2.4.0,<2.8.2",
+   "check": "versao",
+   "cve": "CVE-2023-40225",
+   "product": "haproxy",
+   "remediation": "Atualize o HAProxy.",
+   "severity": "media",
+   "title": "HAProxy — HTTP/2 CONTINUATION flood"
+  },
+  {
+   "affected": "<6.6",
+   "check": "versao",
+   "cve": "CVE-2024-25617",
+   "product": "squid",
+   "remediation": "Atualize para 6.6+.",
+   "severity": "alta",
+   "title": "Squid — DoS via HTTP request smuggling"
+  },
+  {
+   "affected": "<6.4",
+   "check": "versao",
+   "cve": "CVE-2023-5824",
+   "product": "squid",
+   "remediation": "Atualize para 6.4+.",
+   "severity": "media",
+   "title": "Squid — DoS via FTP"
+  },
+  {
+   "affected": "<3.9.15",
+   "check": "versao",
+   "cve": "CVE-2022-29141",
+   "product": "rabbitmq",
+   "remediation": "Atualize o RabbitMQ.",
+   "severity": "media",
+   "title": "RabbitMQ — DoS via MQTT"
+  },
+  {
+   "affected": "<3.8.16",
+   "check": "versao",
+   "cve": "CVE-2021-22116",
+   "product": "rabbitmq",
+   "remediation": "Atualize o RabbitMQ.",
+   "severity": "media",
+   "title": "RabbitMQ — DoS via MQTT"
+  },
+  {
+   "affected": "<4.2.6",
+   "check": "versao",
+   "cve": "CVE-2020-7921",
+   "product": "mongodb",
+   "remediation": "Atualize o MongoDB.",
+   "severity": "media",
+   "title": "MongoDB — DoS via query"
+  },
+  {
+   "affected": "<4.0.10",
+   "check": "versao",
+   "cve": "CVE-2019-2389",
+   "product": "mongodb",
+   "remediation": "Atualize o MongoDB.",
+   "severity": "media",
+   "title": "MongoDB — vazamento via $where"
+  },
+  {
+   "affected": "<12.2.1.4",
+   "check": "versao",
+   "cve": "CVE-2020-14750",
+   "product": "weblogic",
+   "remediation": "Atualize o WebLogic.",
+   "severity": "critica",
+   "title": "WebLogic — RCE via T3/IIOP"
+  },
+  {
+   "affected": "<12.2.1.3",
+   "check": "versao",
+   "cve": "CVE-2019-2725",
+   "product": "weblogic",
+   "remediation": "Atualize o WebLogic.",
+   "severity": "critica",
+   "title": "WebLogic — desserialização XML/RCE"
+  },
+  {
+   "affected": "<11.0.0",
+   "check": "versao",
+   "cve": "CVE-2017-12149",
+   "product": "wildfly",
+   "remediation": "Atualize o WildFly.",
+   "severity": "critica",
+   "title": "WildFly/JBoss — desserialização RCE"
+  },
+  {
+   "affected": "<21.0.0",
+   "check": "versao",
+   "cve": "CVE-2020-25633",
+   "product": "wildfly",
+   "remediation": "Atualize o WildFly.",
+   "severity": "media",
+   "title": "WildFly — DoS via HTTP/2"
+  },
+  {
+   "affected": ">=6.0.0,<6.6.1",
+   "check": "versao",
+   "cve": "CVE-2021-36740",
+   "product": "varnish",
+   "remediation": "Atualize para 6.6.1+.",
+   "severity": "media",
+   "title": "Varnish — request smuggling"
+  },
+  {
+   "affected": "<6.4.0",
+   "check": "versao",
+   "cve": "CVE-2020-11653",
+   "product": "varnish",
+   "remediation": "Atualize para 6.4.0+.",
+   "severity": "media",
+   "title": "Varnish — HTTP/2 request smuggling"
+  },
+  {
+   "affected": "<2.5.12",
+   "check": "versao",
+   "cve": "CVE-2022-29155",
+   "product": "openldap",
+   "remediation": "Atualize o OpenLDAP.",
+   "severity": "media",
+   "title": "OpenLDAP — DoS via MDB"
+  },
+  {
+   "affected": "<2.3.11",
+   "check": "versao",
+   "cve": "CVE-2020-12233",
+   "product": "dovecot",
+   "remediation": "Atualize para 2.3.11+.",
+   "severity": "alta",
+   "title": "Dovecot — buffer overflow em LMTP"
+  },
+  {
+   "affected": "<2.2.28",
+   "check": "versao",
+   "cve": "CVE-2017-2669",
+   "product": "dovecot",
+   "remediation": "Atualize o Dovecot.",
+   "severity": "alta",
+   "title": "Dovecot — DoS/overflow em IMAP"
   }
  ],
  "schema": 1,

@@ -1,1 +1,226 @@
-{"base_url":"http://127.0.0.1:8765","endpoints":[{"checks":["bola"],"name":"fatura do cliente","owner_id":"1001","owner_identity":"dono","owner_marker":"cliente-dono","url_template":"/api/invoices/{id}"},{"checks":["bola","bopla"],"name":"perfil do usuário","owner_id":"1001","owner_identity":"dono","url_template":"/api/users/{id}"},{"checks":["bfla"],"name":"relatórios admin","requires_role":"admin","url_template":"/api/admin/reports"}],"fuzz":{"content":true,"param_path":"/hidden","params":true},"identities":[{"headers_env":{"Authorization":"OWNER_TOKEN"},"name":"dono","role":"user"},{"headers_env":{"Authorization":"OTHER_TOKEN"},"name":"outra-conta","role":"user"},{"headers_env":{"Authorization":"ADMIN_TOKEN"},"name":"admin","role":"admin"},{"name":"anonimo","role":"anonymous"}],"injection":{"ssrf_allowlist":[{"marker":"AMX-SSRF-OK","url":"http://127.0.0.1:8765/marcador-ssrf"}],"targets":[{"params":{"q":"teste"},"path":"/search"},{"params":{"id":"1"},"path":"/product"},{"params":{"name":"visitante"},"path":"/render"},{"params":{"file":"publico.txt"},"path":"/download"},{"params":{"next":"/inicio"},"path":"/go"},{"params":{"url":"https://example.org/"},"path":"/fetch"},{"params":{"host":"127.0.0.1"},"path":"/ping"},{"params":{"to":"/inicio"},"path":"/redir"}]},"max_requests":3000,"modules":["authz","surface","recon","injection","fuzz","cve"],"recon":{"host":"127.0.0.1","ports":"8765,22,80,443,3306,6379"}}
+{
+  "base_url": "http://127.0.0.1:8765",
+  "endpoints": [
+    {
+      "checks": [
+        "bola"
+      ],
+      "name": "fatura do cliente",
+      "owner_id": "1001",
+      "owner_identity": "dono",
+      "owner_marker": "cliente-dono",
+      "url_template": "/api/invoices/{id}"
+    },
+    {
+      "checks": [
+        "bola",
+        "bopla"
+      ],
+      "name": "perfil do usuário",
+      "owner_id": "1001",
+      "owner_identity": "dono",
+      "url_template": "/api/users/{id}"
+    },
+    {
+      "checks": [
+        "bfla"
+      ],
+      "name": "relatórios admin",
+      "requires_role": "admin",
+      "url_template": "/api/admin/reports"
+    }
+  ],
+  "fuzz": {
+    "content": true,
+    "param_path": "/hidden",
+    "params": true
+  },
+  "identities": [
+    {
+      "headers_env": {
+        "Authorization": "OWNER_TOKEN"
+      },
+      "name": "dono",
+      "role": "user"
+    },
+    {
+      "headers_env": {
+        "Authorization": "OTHER_TOKEN"
+      },
+      "name": "outra-conta",
+      "role": "user"
+    },
+    {
+      "headers_env": {
+        "Authorization": "ADMIN_TOKEN"
+      },
+      "name": "admin",
+      "role": "admin"
+    },
+    {
+      "name": "anonimo",
+      "role": "anonymous"
+    }
+  ],
+  "injection": {
+    "ssrf_allowlist": [
+      {
+        "marker": "AMX-SSRF-OK",
+        "url": "http://127.0.0.1:8765/marcador-ssrf"
+      }
+    ],
+    "targets": [
+      {
+        "params": {
+          "q": "teste"
+        },
+        "path": "/search"
+      },
+      {
+        "params": {
+          "id": "1"
+        },
+        "path": "/product"
+      },
+      {
+        "params": {
+          "name": "visitante"
+        },
+        "path": "/render"
+      },
+      {
+        "params": {
+          "file": "publico.txt"
+        },
+        "path": "/download"
+      },
+      {
+        "params": {
+          "next": "/inicio"
+        },
+        "path": "/go"
+      },
+      {
+        "params": {
+          "url": "https://example.org/"
+        },
+        "path": "/fetch"
+      },
+      {
+        "params": {
+          "host": "127.0.0.1"
+        },
+        "path": "/ping"
+      },
+      {
+        "params": {
+          "to": "/inicio"
+        },
+        "path": "/redir"
+      }
+    ]
+  },
+  "max_requests": 3000,
+  "modules": [
+    "authz",
+    "crawl",
+    "authn",
+    "xss",
+    "websocket",
+    "mcp",
+    "surface",
+    "recon",
+    "injection",
+    "advanced",
+    "fuzz",
+    "hunter",
+    "templates",
+    "edge",
+    "origin",
+    "evasion",
+    "cve"
+  ],
+  "recon": {
+    "host": "127.0.0.1",
+    "ports": "8765,22,80,443,3306,6379"
+  },
+  "advanced": {
+    "graphql_paths": [
+      "/graphql",
+      "/api/graphql"
+    ],
+    "xml_paths": [
+      "/api/xml"
+    ],
+    "json_paths": [
+      "/api/config"
+    ],
+    "nosql_targets": [
+      {
+        "path": "/api/busca-usuario",
+        "params": {
+          "nome": "ninguem"
+        }
+      }
+    ]
+  },
+  "crawl": {
+    "seeds": [
+      "/"
+    ],
+    "max_depth": 2,
+    "max_pages": 50
+  },
+  "templates": {
+    "tags": []
+  },
+  "edge": {
+    "cache_path": "/cache-demo"
+  },
+  "authn": {
+    "session_cookie": "sessao",
+    "login": {
+      "path": "/login",
+      "page_path": "/login",
+      "user_field": "usuario",
+      "pass_field": "senha",
+      "valid_user_env": "AUTHN_USER",
+      "user_env": "AUTHN_USER",
+      "pass_env": "AUTHN_PASS",
+      "success_marker": "bem-vindo"
+    },
+    "reset": {
+      "path": "/reset",
+      "user_field": "usuario",
+      "valid_user_env": "AUTHN_USER"
+    },
+    "sensitive_paths": [
+      "/conta/transferir"
+    ]
+  },
+  "xss": {
+    "stored": [
+      {
+        "path": "/comentarios",
+        "method": "POST",
+        "field": "texto",
+        "read_path": "/comentarios"
+      }
+    ],
+    "dom_paths": [
+      "/dom"
+    ]
+  },
+  "websocket": {
+    "paths": [
+      "/ws",
+      "/ws-seguro"
+    ]
+  },
+  "mcp": {
+    "paths": [
+      "/mcp",
+      "/mcp-seguro"
+    ]
+  }
+}

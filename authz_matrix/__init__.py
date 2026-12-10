@@ -1,13 +1,14 @@
 """authz-matrix — suíte de pentest autorizado em português, com IA.
 
-Matriz de autorização de API (BOLA/BFLA/BOPLA) + recon de portas estilo
-nmap + injeção (XSS/SQLi/SSTI/traversal/redirect/SSRF/CMDi/CRLF) +
-fuzzing + caçador de falhas novas (fuzzing inteligente, diferencial,
-lógica de negócio) + base local de CVEs + superfície web/nuvem/API +
-camada de IA embutida (offline; LLM opcional com a chave do usuário).
+Método em sete fases (docs/METODOLOGIA.md): mapear (origin/crawl/
+recon/edge/evasion) → autenticar (authn, JWT/OAuth) → autorizar
+(matriz BOLA/BFLA/BOPLA) → injetar (injection, XSS armazenado/DOM,
+advanced, templates) → tempo-real/agentes (websocket/mcp) → caçar o novo
+(hunter/fuzz) + conhecido (cve/surface) → encadear (IA liga achados
+em trilhas de comprometimento e prioriza por impacto real).
 Salvaguardas visíveis: --authorized, arquivo de escopo declarado com
 recusa fora de escopo, tetos duros, modo seguro padrão, log de
 auditoria local. Sem dependências, sem backdoor.
 """
 
-__version__ = "2.2.0"
+__version__ = "2.7.0"

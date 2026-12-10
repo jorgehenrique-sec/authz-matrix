@@ -1,0 +1,37 @@
+# Exemplo: scan autorizado no CI com upload SARIF p/ GitHub Code Scanning.
+# Copie para .github/workflows/ do SEU repositório e ajuste o alvo/escopo.
+# Rode apenas contra sistemas próprios ou com autorização expressa.
+name: authz-matrix scan
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"  # segunda 06:00 UTC
+permissions:
+  contents: read
+  security-events: write  # upload do SARIF
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar authz-matrix
+        run: pip install git+https://github.com/jorgehenrique-sec/authz-matrix
+      - name: Scan (escopo declarado no repositório)
+        run: |
+          authz-matrix scan https://staging.exemplo.com \
+            --authorized --yes --scope escopo.json || true
+      - name: Publicar achados no Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: relatorio.sarif
+      - name: Guardar relatórios
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-authz-matrix
+          path: |
+            relatorio.md
+            relatorio.html
+            relatorio.sarif
